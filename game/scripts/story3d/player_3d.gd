@@ -365,7 +365,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _apply_look_rotation() -> void:
-	_visual_root.rotation.y = _yaw
+	_yaw = wrapf(_yaw, -PI, PI)
+	if is_fpp:
+		_visual_root.rotation.y = _yaw
 	_head_pivot.rotation.y = _yaw
 	_head_pivot.rotation.x = _pitch
 
@@ -426,6 +428,9 @@ func _physics_process(delta: float) -> void:
 	var move_dir := (right_3d * input_2d.x - forward_3d * input_2d.y)
 	if move_dir.length_squared() > 0.01:
 		move_dir = move_dir.normalized()
+		if not is_fpp and not is_seated and not is_lying:
+			var target_yaw: float = atan2(-move_dir.x, -move_dir.z)
+			_visual_root.rotation.y = lerp_angle(_visual_root.rotation.y, target_yaw, minf(1.0, delta * 14.0))
 
 	velocity.x = lerpf(velocity.x, move_dir.x * spd, minf(1.0, delta * 12.0))
 	velocity.z = lerpf(velocity.z, move_dir.z * spd, minf(1.0, delta * 12.0))

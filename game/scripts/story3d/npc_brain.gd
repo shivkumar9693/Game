@@ -20,7 +20,7 @@ var _item_entry: Dictionary = {}
 var _history: Array[Dictionary] = []
 var _pending_user_msg: String = ""
 var _pending_spoken_text: String = ""
-var _pending_fallback_clip: String = "pg_greet"
+var _pending_fallback_clip: String = ""
 var _bargain_rounds: int = 0
 var _edge_thread: Thread = null
 var _using_proxy: bool = false
@@ -155,7 +155,7 @@ func _on_http_completed(result: int, response_code: int, _headers: PackedStringA
 	if _history.size() > 10:
 		_history = _history.slice(_history.size() - 10)
 
-	var clip: String = _pick_mood_clip(new_offer, deal_price)
+	var clip: String = ""
 	_pending_fallback_clip = clip
 	# Emit text immediately, then speak whatever Gemini wrote via Gemini TTS!
 	reply_ready.emit(clean_txt, "", new_offer, deal_price, true)
@@ -529,6 +529,8 @@ func _pick_mood_clip(new_offer: int, deal_price: int) -> String:
 		return "pg_greet"
 	if _mode == "broker_pg":
 		return "broker_pg"
+	if _mode == "park_friend":
+		return ""
 	return "bhaiya_item"
 
 
