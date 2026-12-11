@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/map/map_scene.gd" id="1_map"]
+[ext_resource type="Script" path="res://scripts/map/railway_colony_builder.gd" id="2_builder"]
+[ext_resource type="PackedScene" path="res://scenes/player_hud.tscn" id="3_hud"]
+
+[node name="Map" type="Node2D"]
+script = ExtResource("1_map")
+
+[node name="RailwayColonyBuilder" type="Node2D" parent="."]
+script = ExtResource("2_builder")
+
+[node name="PlayerHUD" parent="." instance=ExtResource("3_hud")]

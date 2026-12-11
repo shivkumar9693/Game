@@ -1,0 +1,92 @@
+{
+  "sharma_uncle": {
+    "display_name": "Sharma Uncle",
+    "weapon": "gulel",
+    "speed": 115.0,
+    "attack_range": 480.0,
+    "sight_range": 560.0,
+    "camps_rooftop": true,
+    "taunts": [
+      "Beta ball andar aayi toh rakh lunga!",
+      "Humare zamane mein aisa nahi hota tha!",
+      "Padhai likhai karo, kya khel rahe ho!",
+      "Idhar aa, nishana dekh uncle ka!"
+    ],
+    "flee_taunts": [
+      "Arre BP badh gaya mera!",
+      "Chashma gir gaya re!"
+    ]
+  },
+  "chintu": {
+    "display_name": "Chintu",
+    "weapon": "cooker_grenade",
+    "speed": 185.0,
+    "attack_range": 320.0,
+    "sight_range": 500.0,
+    "camps_rooftop": false,
+    "taunts": [
+      "Mummy ka cooker leke aaya hoon!",
+      "Seeti bajne wali hai, bhaag!",
+      "Boom! Chintu don se panga?!",
+      "Aaja maidan mein!"
+    ],
+    "flee_taunts": [
+      "Mummy bachao!!",
+      "Bhaiya maaf kar do!"
+    ]
+  },
+  "doodhwala": {
+    "display_name": "Doodhwala",
+    "weapon": "chappal",
+    "speed": 250.0,
+    "attack_range": 330.0,
+    "sight_range": 520.0,
+    "camps_rooftop": false,
+    "taunts": [
+      "Doodh lo doodh! Side hato!",
+      "Cycle ka brake fail hai bhai!",
+      "Subah 6 baje aata hoon ruk!",
+      "Dabba gir gaya toh chhodunga nahi!"
+    ],
+    "flee_taunts": [
+      "Puncture ho gayi cycle!",
+      "Doodh bikhar gaya re!"
+    ]
+  },
+  "aunty": {
+    "display_name": "Aunty",
+    "weapon": "chappal_melee",
+    "speed": 170.0,
+    "attack_range": 74.0,
+    "sight_range": 440.0,
+    "camps_rooftop": false,
+    "taunts": [
+      "Chappal khayega kya badmaash?!",
+      "Society meeting mein shikayat karungi!",
+      "Itna shor kyun macha rakha hai?!",
+      "Idhar aa shaitaan!"
+    ],
+    "flee_taunts": [
+      "Ghayal kar diya re!",
+      "Meri saree phat gayi!"
+    ]
+  },
+  "hostel_boy": {
+    "display_name": "Hostel Boy",
+    "weapon": "cricket_bat",
+    "speed": 182.0,
+    "attack_range": 82.0,
+    "sight_range": 480.0,
+    "camps_rooftop": false,
+    "taunts": [
+      "Bhai log pakdo isko!",
+      "Mess ka khana khaya hai aaj!",
+      "Hostel gang zindabad!",
+      "Attendance short hai, jaldi niptao!"
+    ],
+    "flee_taunts": [
+      "Warden aa gaya bhaago!",
+      "Cover de bhai!"
+    ]
+  }
+}

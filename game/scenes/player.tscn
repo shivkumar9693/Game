@@ -1,0 +1,35 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/player/player_input.gd" id="2_input"]
+[ext_resource type="Script" path="res://scripts/player/player_visual.gd" id="3_visual"]
+[ext_resource type="Script" path="res://scripts/items/player_inventory.gd" id="4_inv"]
+[ext_resource type="Script" path="res://scripts/player/weapon_controller.gd" id="5_weapon"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 20.0
+
+[node name="Player" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="PlayerInput" type="Node" parent="."]
+script = ExtResource("2_input")
+
+[node name="PlayerInventory" type="Node" parent="."]
+script = ExtResource("4_inv")
+
+[node name="WeaponController" type="Node" parent="."]
+script = ExtResource("5_weapon")
+
+[node name="Visual" type="Node2D" parent="."]
+scale = Vector2(1.22, 1.22)
+script = ExtResource("3_visual")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.35, 1.35)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.5
