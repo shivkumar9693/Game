@@ -172,13 +172,14 @@ func _request_live_tts(spoken_text: String) -> void:
 	if _tts_http.get_http_client_status() != HTTPClient.STATUS_DISCONNECTED:
 		_tts_http.cancel_request()
 
-	var clean_for_tts: String = spoken_text.replace("₹", "rupees ")
+	var clean_for_tts: String = _extract_spoken_native_line(spoken_text).replace("₹", "rupees ")
 	_pending_spoken_text = clean_for_tts
 	var headers := PackedStringArray(["Content-Type: application/json"])
 
 	if backend_url != "":
 		_tts_using_proxy = true
-		var proxy_tts := {"text": clean_for_tts, "mode": _mode}
+		var voice_choice: String = String(_item_entry.get("tts_voice", ""))
+		var proxy_tts := {"text": clean_for_tts, "mode": _mode, "voice": voice_choice}
 		var p_err := _tts_http.request("%s/api/tts" % backend_url, headers, HTTPClient.METHOD_POST, JSON.stringify(proxy_tts))
 		if p_err != OK:
 			live_tts_ready.emit(PackedByteArray(), 24000, _pending_fallback_clip)
@@ -279,7 +280,9 @@ func _run_edge_tts_task(text_to_speak: String) -> void:
 		var candidate: String = local_appdata.path_join("Programs/Python/Python311/Scripts/edge-tts.exe")
 		if FileAccess.file_exists(candidate):
 			exe_path = candidate
-	var voice_name: String = "en-IN-PrabhatNeural" if _mode == "pg_owner" else "hi-IN-MadhurNeural"
+	var voice_name: String = String(_item_entry.get("tts_voice", ""))
+	if voice_name == "":
+		voice_name = "en-IN-PrabhatNeural" if _mode == "pg_owner" else "hi-IN-MadhurNeural"
 	var args := PackedStringArray(["--voice", voice_name, "--text", text_to_speak, "--write-media", out_path])
 	var rc: int = OS.execute(exe_path, args)
 	call_deferred("_on_edge_tts_done", out_path, rc)
@@ -294,6 +297,14 @@ func _on_edge_tts_done(out_path: String, exit_code: int) -> void:
 			live_mp3_ready.emit(bytes, _pending_fallback_clip)
 			return
 	live_tts_ready.emit(PackedByteArray(), 24000, _pending_fallback_clip)
+
+
+func _extract_spoken_native_line(full_reply: String) -> String:
+	for raw_line: String in full_reply.split("\n"):
+		var s: String = raw_line.strip_edges()
+		if s.to_lower().begins_with("native:"):
+			return s.substr(7).strip_edges()
+	return full_reply
 
 
 func _parse_ai_tags(raw: String) -> Dictionary:
@@ -359,6 +370,18 @@ func _build_system_prompt() -> String:
 			+ "Player wallet: ₹%d. Reply in 1-2 short lively Hinglish sentences (under 25 words). " % StoryState.wallet_rupees
 			+ "If lowering price (>= ₹%d), append [OFFER:PRICE]. If finalizing deal (>= ₹%d), append [DEAL:PRICE]." % [hard_min, hard_min]
 		)
+	elif _mode == "park_friend":
+		var lang_name: String = String(_item_entry.get("language", "Hindi"))
+		var spot_role: String = String(_item_entry.get("spot_role", "City Street"))
+		var slang_hint: String = String(_item_entry.get("facts", ""))
+		return (
+			"You are %s, a friendly local at the %s in %s, %s whose native language is %s. " % [_npc_name, spot_role, city, state, lang_name]
+			+ "The player is a traveler learning %s! Reply ONLY in this exact 3-line format:\n" % lang_name
+			+ "Native: <1 short natural sentence in %s native script>\n" % lang_name
+			+ "Say: <clear Romanized pronunciation>\n"
+			+ "Meaning: <short English + Hindi translation>\n"
+			+ "Context: %s. Keep it warm, practical, and easy for a learner!" % slang_hint
+		)
 	else:
 		return (
 			"You are %s, a lively Indian vendor (%s). Current item: %s at ₹%d (lowest acceptable ₹%d). " % [_npc_name, _mode, item_name, cur_p, hard_min]
@@ -376,6 +399,11 @@ func _build_contents(user_text: String) -> Array[Dictionary]:
 
 
 func _emit_offline(user_text: String) -> void:
+	if _mode == "park_friend":
+		var phrase_s: String = String(_item_entry.get("hello_phrase", "Namaste!"))
+		reply_ready.emit("Native & Translation:\n%s" % phrase_s, "bhaiya_greet", -1, -1, false)
+		return
+
 	var low: String = user_text.to_lower()
 	var item_name: String = String(_item_entry.get("name", "Room"))
 	var current_p: int = int(_item_entry.get("current", 4500))

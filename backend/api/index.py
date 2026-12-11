@@ -33,9 +33,33 @@ class NpcRequest(BaseModel):
     max_output_tokens: int = 110
 
 
+ALLOWED_INDIAN_VOICES = {
+    "bn-IN-BashkarNeural",
+    "bn-IN-TanishaaNeural",
+    "en-IN-PrabhatNeural",
+    "en-IN-NeerjaNeural",
+    "gu-IN-NiranjanNeural",
+    "gu-IN-DhwaniNeural",
+    "hi-IN-MadhurNeural",
+    "hi-IN-SwaraNeural",
+    "kn-IN-GaganNeural",
+    "kn-IN-SapnaNeural",
+    "ml-IN-MidhunNeural",
+    "ml-IN-SobhanaNeural",
+    "mr-IN-ManoharNeural",
+    "mr-IN-AarohiNeural",
+    "ta-IN-ValluvarNeural",
+    "ta-IN-PallaviNeural",
+    "te-IN-MohanNeural",
+    "te-IN-ShrutiNeural",
+    "ur-IN-SalmanNeural",
+}
+
+
 class TtsRequest(BaseModel):
     text: str
     mode: str = "pg_owner"
+    voice: str = ""
 
 
 @app.get("/")
@@ -85,8 +109,10 @@ async def npc_tts(req: TtsRequest) -> Dict[str, str]:
     if not clean_text:
         raise HTTPException(status_code=400, detail="Empty text")
 
-    # Primary: Free unlimited Indian neural voice via edge-tts
-    voice = "en-IN-PrabhatNeural" if req.mode == "pg_owner" else "hi-IN-MadhurNeural"
+    # Primary: Free unlimited Indian regional neural voice via edge-tts
+    voice = req.voice.strip()
+    if voice not in ALLOWED_INDIAN_VOICES:
+        voice = "en-IN-PrabhatNeural" if req.mode == "pg_owner" else "hi-IN-MadhurNeural"
     try:
         comm = edge_tts.Communicate(clean_text, voice)
         audio_chunks = bytearray()

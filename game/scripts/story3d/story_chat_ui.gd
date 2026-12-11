@@ -269,6 +269,10 @@ func _refresh_amenities() -> void:
 			+ "• Attached Bath + Geyser + RO\n"
 			+ "• Gate: 11 PM (Flexible)"
 		)
+	elif _mode == "park_friend":
+		var lang_n: String = String(_items[0].get("language", "Local")) if not _items.is_empty() else "Local"
+		var spot_n: String = String(_items[0].get("spot_role", "City")) if not _items.is_empty() else "City"
+		_amenities_lbl.text = "LANGUAGE COACH • %s\nLocation: %s\nTap a phrase below or ask anything to hear native voice + translation!" % [lang_n.to_upper(), spot_n]
 	else:
 		_amenities_lbl.text = "Select an item below or type your bargain rate in the chat!"
 
@@ -283,6 +287,13 @@ func _refresh_quick_chips() -> void:
 			["Room kaisa hai?", "Kamra aur bathroom kaisa hai?"],
 			["Student discount", "Patna se aaya student hoon, kam karo!"],
 			["Done! Pay Rent", "Theek hai done, rent le lo!"],
+		]
+	elif _mode == "park_friend":
+		chips = [
+			["Say Hello", "How do I say Hello and How are you in your language?"],
+			["Ask Way", "How do I ask for directions to the Metro or street?"],
+			["How Much?", "How do I ask 'How much does this cost?'"],
+			["Thank You", "How do I say Thank you very much in your language?"],
 		]
 	else:
 		chips = [
@@ -310,7 +321,7 @@ func _refresh_menu() -> void:
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.custom_minimum_size = Vector2(0.0, 42.0)
 		btn.add_theme_font_size_override("font_size", 13)
-		btn.text = "%s — ₹%d" % [String(entry["name"]), int(entry["current"])]
+		btn.text = String(entry["name"]) if _mode == "park_friend" else "%s — ₹%d" % [String(entry["name"]), int(entry["current"])]
 		var sb := StyleBoxFlat.new()
 		sb.set_corner_radius_all(10)
 		sb.bg_color = Color(0.06, 0.46, 0.43, 1.0) if i == _selected_idx else Color(0.84, 0.54, 0.22, 1.0)

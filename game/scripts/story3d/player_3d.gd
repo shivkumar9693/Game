@@ -32,6 +32,7 @@ var _chappal_swapped: bool = false
 var _after_chappal_weapon: String = "fist"
 var _touch_move: Vector2 = Vector2.ZERO
 var _touch_sprint: bool = false
+var _look_touch_id: int = -1
 var _stand_return_pos: Vector3 = Vector3.ZERO
 
 var _rig: Dictionary = {}
@@ -180,6 +181,17 @@ func set_touch_sprint(active: bool) -> void:
 	_touch_sprint = active
 
 
+func trigger_jump_or_stand() -> void:
+	if ui_blocked:
+		return
+	if is_seated:
+		stand_up_from_seat()
+	elif is_lying:
+		stand_up_from_bed()
+	elif is_on_floor():
+		velocity.y = jump_velocity
+
+
 func sit_on_seat(seat_pos: Vector3, look_yaw: float, return_aisle_pos: Vector3) -> void:
 	is_seated = true
 	_stand_return_pos = return_aisle_pos
@@ -303,12 +315,27 @@ func _unhandled_input(event: InputEvent) -> void:
 	if ui_blocked:
 		return
 
+	if event is InputEventScreenTouch:
+		var st := event as InputEventScreenTouch
+		if st.pressed and _look_touch_id == -1:
+			_look_touch_id = st.index
+		elif not st.pressed and st.index == _look_touch_id:
+			_look_touch_id = -1
+		return
+	elif event is InputEventScreenDrag:
+		var sd := event as InputEventScreenDrag
+		if sd.index == _look_touch_id:
+			_yaw -= sd.relative.x * 0.0045
+			_pitch = clampf(_pitch - sd.relative.y * 0.0038, -0.95, 0.75)
+			_apply_look_rotation()
+		return
+
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		if mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
-			if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			if not DisplayServer.is_touchscreen_available() and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-			else:
+			elif Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 				trigger_attack()
 		elif mb.pressed and mb.button_index == MOUSE_BUTTON_WHEEL_UP:
 			cycle_weapon(-1)

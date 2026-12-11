@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Gully Royale"
-config/description="Offline-first desi mobile battle royale set in an Indian colony."
+config/name="Bhasha Yatra"
+config/description="Board a train to any Indian city and learn the local language by talking with locals at the metro, road, park, and chai shop."
 run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.2", "GL Compatibility")
 config/icon="res://assets/icon.svg"

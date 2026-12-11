@@ -20,6 +20,9 @@ var _weapon_lbl: Label
 var _weapon_panel: Control
 var _atk_btn: Button
 var _chappal_btn: Button
+var _sprint_btn: Button
+var _jump_btn: Button
+var _sprint_on: bool = false
 var _docs_ui: Control
 var _city_map: Control
 var _joystick: Control
@@ -137,11 +140,18 @@ func _build_hud() -> void:
 
 	_prompt_btn = _make_pill_btn("")
 	_prompt_btn.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	_prompt_btn.offset_left = -180.0
-	_prompt_btn.offset_top = -128.0
-	_prompt_btn.offset_right = 180.0
-	_prompt_btn.offset_bottom = -84.0
+	_prompt_btn.offset_left = -200.0
+	_prompt_btn.offset_top = -132.0
+	_prompt_btn.offset_right = 200.0
+	_prompt_btn.offset_bottom = -80.0
 	_prompt_btn.visible = false
+	var p_sb := StyleBoxFlat.new()
+	p_sb.bg_color = Color(0.86, 0.44, 0.10, 0.96)
+	p_sb.set_corner_radius_all(14)
+	p_sb.set_border_width_all(2)
+	p_sb.border_color = Color(1.0, 0.92, 0.65, 0.95)
+	_prompt_btn.add_theme_stylebox_override("normal", p_sb)
+	_prompt_btn.add_theme_stylebox_override("hover", p_sb)
 	_prompt_btn.pressed.connect(func() -> void:
 		if _player != null:
 			_player.trigger_interact()
@@ -203,6 +213,32 @@ func _build_hud() -> void:
 			_player.toggle_foot_chappal()
 	)
 	_root.add_child(_chappal_btn)
+
+	_sprint_btn = _make_pill_btn("RUN")
+	_sprint_btn.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_sprint_btn.offset_left = -310.0
+	_sprint_btn.offset_top = -148.0
+	_sprint_btn.offset_right = -224.0
+	_sprint_btn.offset_bottom = -96.0
+	_sprint_btn.pressed.connect(func() -> void:
+		_sprint_on = not _sprint_on
+		_sprint_btn.text = "RUN: ON" if _sprint_on else "RUN"
+		if _player != null:
+			_player.set_touch_sprint(_sprint_on)
+	)
+	_root.add_child(_sprint_btn)
+
+	_jump_btn = _make_pill_btn("JUMP")
+	_jump_btn.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_jump_btn.offset_left = -310.0
+	_jump_btn.offset_top = -86.0
+	_jump_btn.offset_right = -224.0
+	_jump_btn.offset_bottom = -34.0
+	_jump_btn.pressed.connect(func() -> void:
+		if _player != null:
+			_player.trigger_jump_or_stand()
+	)
+	_root.add_child(_jump_btn)
 
 	_docs_ui = DocsUIScript.new()
 	_docs_ui.closed.connect(func() -> void:

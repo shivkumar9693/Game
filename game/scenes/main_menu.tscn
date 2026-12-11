@@ -85,14 +85,14 @@ theme_override_colors/font_shadow_color = Color(0.25, 0.14, 0.05, 0.22)
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 3
 theme_override_font_sizes/font_size = 44
-text = "GULLY ROYALE"
+text = "BHASHA YATRA"
 horizontal_alignment = 1
 
 [node name="SubtitleLabel" type="Label" parent="CenterContainer/MenuCard/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.360784, 0.278431, 0.219608, 1)
 theme_override_font_sizes/font_size = 18
-text = "Railway Colony • Offline Desi Battle Royale"
+text = "Travel India • Learn Every City's Language"
 horizontal_alignment = 1
 
 [node name="Spacer" type="Control" parent="CenterContainer/MenuCard/VBox"]
@@ -107,7 +107,7 @@ theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxFlat_play_normal")
 theme_override_styles/hover = SubResource("StyleBoxFlat_play_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_play_hover")
-text = "PLAY STORY MODE (3D)"
+text = "START INDIA YATRA (3D)"
 
 [node name="BattleRoyaleButton" type="Button" parent="CenterContainer/MenuCard/VBox"]
 unique_name_in_owner = true
