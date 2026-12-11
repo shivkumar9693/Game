@@ -8,6 +8,7 @@ signal live_mp3_ready(mp3_bytes: PackedByteArray, fallback_clip: String)
 const EnvLoader := preload("res://scripts/core/env_loader.gd")
 const StoryState := preload("res://scripts/core/story_state.gd")
 
+const DEFAULT_BACKEND_URL := ""
 const GEMINI_TEXT_ENDPOINT := "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent"
 const GEMINI_TTS_ENDPOINT := "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent"
 
@@ -22,18 +23,21 @@ var _pending_spoken_text: String = ""
 var _pending_fallback_clip: String = "pg_greet"
 var _bargain_rounds: int = 0
 var _edge_thread: Thread = null
+var _using_proxy: bool = false
+var _tts_using_proxy: bool = false
 static var _tts_429_until_ms: int = 0
 
 
 func _ready() -> void:
+	var use_bg_threads: bool = not OS.has_feature("web")
 	_http = HTTPRequest.new()
-	_http.use_threads = true
+	_http.use_threads = use_bg_threads
 	_http.timeout = 25.0
 	add_child(_http)
 	_http.request_completed.connect(_on_http_completed)
 
 	_tts_http = HTTPRequest.new()
-	_tts_http.use_threads = true
+	_tts_http.use_threads = use_bg_threads
 	_tts_http.timeout = 35.0
 	add_child(_tts_http)
 	_tts_http.request_completed.connect(_on_tts_completed)
@@ -44,8 +48,12 @@ func _exit_tree() -> void:
 		_edge_thread.wait_to_finish()
 
 
+func _get_backend_url() -> String:
+	return EnvLoader.get_var("BACKEND_URL", DEFAULT_BACKEND_URL).strip_edges().trim_suffix("/")
+
+
 func has_api_key() -> bool:
-	return EnvLoader.get_var("GEMINI_API_KEY", "") != ""
+	return _get_backend_url() != "" or EnvLoader.get_var("GEMINI_API_KEY", "") != ""
 
 
 func start_session(mode_name: String, npc_name: String, item_entry: Dictionary) -> void:
@@ -63,14 +71,30 @@ func update_active_item(item_entry: Dictionary) -> void:
 func ask(user_text: String) -> void:
 	_pending_user_msg = user_text
 	_bargain_rounds += 1
+	var backend_url: String = _get_backend_url()
 	var api_key: String = EnvLoader.get_var("GEMINI_API_KEY", "")
-	if api_key == "":
+	if backend_url == "" and api_key == "":
 		_emit_offline(user_text)
 		return
 
 	if _http.get_http_client_status() != HTTPClient.STATUS_DISCONNECTED:
 		_http.cancel_request()
 
+	var headers := PackedStringArray(["Content-Type: application/json"])
+	if backend_url != "":
+		_using_proxy = true
+		var proxy_payload := {
+			"system_prompt": _build_system_prompt(),
+			"contents": _build_contents(user_text),
+			"temperature": 0.7,
+			"max_output_tokens": 110,
+		}
+		var err := _http.request("%s/api/npc" % backend_url, headers, HTTPClient.METHOD_POST, JSON.stringify(proxy_payload))
+		if err != OK:
+			_emit_offline(user_text)
+		return
+
+	_using_proxy = false
 	var payload := {
 		"system_instruction": {"parts": [{"text": _build_system_prompt()}]},
 		"contents": _build_contents(user_text),
@@ -80,7 +104,6 @@ func ask(user_text: String) -> void:
 		},
 	}
 	var url: String = "%s?key=%s" % [GEMINI_TEXT_ENDPOINT, api_key]
-	var headers := PackedStringArray(["Content-Type: application/json"])
 	var err := _http.request(url, headers, HTTPClient.METHOD_POST, JSON.stringify(payload))
 	if err != OK:
 		_emit_offline(user_text)
@@ -98,19 +121,21 @@ func _on_http_completed(result: int, response_code: int, _headers: PackedStringA
 		_emit_offline(_pending_user_msg)
 		return
 
-	var candidates: Variant = (parsed as Dictionary).get("candidates", [])
-	if not (candidates is Array) or (candidates as Array).is_empty():
-		_emit_offline(_pending_user_msg)
-		return
-
-	var first: Variant = (candidates as Array)[0]
-	var content: Variant = (first as Dictionary).get("content", {})
-	var parts: Variant = (content as Dictionary).get("parts", [])
-	if not (parts is Array) or (parts as Array).is_empty():
-		_emit_offline(_pending_user_msg)
-		return
-
-	var raw_reply: String = String(((parts as Array)[0] as Dictionary).get("text", "")).strip_edges()
+	var raw_reply: String = ""
+	if _using_proxy:
+		raw_reply = String((parsed as Dictionary).get("text", "")).strip_edges()
+	else:
+		var candidates: Variant = (parsed as Dictionary).get("candidates", [])
+		if not (candidates is Array) or (candidates as Array).is_empty():
+			_emit_offline(_pending_user_msg)
+			return
+		var first: Variant = (candidates as Array)[0]
+		var content: Variant = (first as Dictionary).get("content", {})
+		var parts: Variant = (content as Dictionary).get("parts", [])
+		if not (parts is Array) or (parts as Array).is_empty():
+			_emit_offline(_pending_user_msg)
+			return
+		raw_reply = String(((parts as Array)[0] as Dictionary).get("text", "")).strip_edges()
 	if raw_reply == "":
 		_emit_offline(_pending_user_msg)
 		return
@@ -138,8 +163,9 @@ func _on_http_completed(result: int, response_code: int, _headers: PackedStringA
 
 
 func _request_live_tts(spoken_text: String) -> void:
+	var backend_url: String = _get_backend_url()
 	var api_key: String = EnvLoader.get_var("GEMINI_API_KEY", "")
-	if api_key == "" or spoken_text.strip_edges() == "":
+	if (backend_url == "" and api_key == "") or spoken_text.strip_edges() == "":
 		live_tts_ready.emit(PackedByteArray(), 24000, _pending_fallback_clip)
 		return
 
@@ -148,6 +174,17 @@ func _request_live_tts(spoken_text: String) -> void:
 
 	var clean_for_tts: String = spoken_text.replace("₹", "rupees ")
 	_pending_spoken_text = clean_for_tts
+	var headers := PackedStringArray(["Content-Type: application/json"])
+
+	if backend_url != "":
+		_tts_using_proxy = true
+		var proxy_tts := {"text": clean_for_tts, "mode": _mode}
+		var p_err := _tts_http.request("%s/api/tts" % backend_url, headers, HTTPClient.METHOD_POST, JSON.stringify(proxy_tts))
+		if p_err != OK:
+			live_tts_ready.emit(PackedByteArray(), 24000, _pending_fallback_clip)
+		return
+
+	_tts_using_proxy = false
 	if Time.get_ticks_msec() < _tts_429_until_ms:
 		_start_edge_tts_fallback(clean_for_tts)
 		return
@@ -165,7 +202,6 @@ func _request_live_tts(spoken_text: String) -> void:
 		},
 	}
 	var url: String = "%s?key=%s" % [GEMINI_TTS_ENDPOINT, api_key]
-	var headers := PackedStringArray(["Content-Type: application/json"])
 	var err := _tts_http.request(url, headers, HTTPClient.METHOD_POST, JSON.stringify(tts_payload))
 	if err != OK:
 		live_tts_ready.emit(PackedByteArray(), 24000, _pending_fallback_clip)
@@ -173,6 +209,9 @@ func _request_live_tts(spoken_text: String) -> void:
 
 func _on_tts_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
 	if result != HTTPRequest.RESULT_SUCCESS or response_code != 200:
+		if _tts_using_proxy:
+			live_tts_ready.emit(PackedByteArray(), 24000, _pending_fallback_clip)
+			return
 		if response_code == 429:
 			_tts_429_until_ms = Time.get_ticks_msec() + 180000
 		_start_edge_tts_fallback(_pending_spoken_text)
@@ -181,6 +220,19 @@ func _on_tts_completed(result: int, response_code: int, _headers: PackedStringAr
 	var parsed: Variant = JSON.parse_string(body.get_string_from_utf8())
 	if not (parsed is Dictionary):
 		live_tts_ready.emit(PackedByteArray(), 24000, _pending_fallback_clip)
+		return
+
+	if _tts_using_proxy:
+		var fmt: String = String((parsed as Dictionary).get("format", "mp3"))
+		var b64_proxy: String = String((parsed as Dictionary).get("audio_base64", ""))
+		if b64_proxy == "":
+			live_tts_ready.emit(PackedByteArray(), 24000, _pending_fallback_clip)
+			return
+		var raw_audio: PackedByteArray = Marshalls.base64_to_raw(b64_proxy)
+		if fmt == "mp3":
+			live_mp3_ready.emit(raw_audio, _pending_fallback_clip)
+		else:
+			live_tts_ready.emit(raw_audio, 24000, _pending_fallback_clip)
 		return
 
 	var candidates: Variant = (parsed as Dictionary).get("candidates", [])
