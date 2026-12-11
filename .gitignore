@@ -3,7 +3,6 @@
 *.tmp
 *.log
 *.translation
-export_presets.cfg
 .export/
 builds/
 game/android/
