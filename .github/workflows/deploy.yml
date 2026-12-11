@@ -40,8 +40,10 @@ jobs:
       - name: Export Godot Web Build
         run: |
           mkdir -p web_build
+          OUT_HTML="$(pwd)/web_build/index.html"
           godot --headless --path game --import --quit || true
-          godot --headless --path game --export-release "Web" ../web_build/index.html
+          godot --headless --path game --export-release "Web" "$OUT_HTML"
+          ls -lh web_build
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
