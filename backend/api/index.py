@@ -38,6 +38,8 @@ class TtsRequest(BaseModel):
     mode: str = "pg_owner"
 
 
+@app.get("/")
+@app.get("/api")
 @app.get("/api/health")
 async def health() -> Dict[str, Any]:
     return {

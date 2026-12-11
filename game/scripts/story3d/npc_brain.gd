@@ -8,7 +8,7 @@ signal live_mp3_ready(mp3_bytes: PackedByteArray, fallback_clip: String)
 const EnvLoader := preload("res://scripts/core/env_loader.gd")
 const StoryState := preload("res://scripts/core/story_state.gd")
 
-const DEFAULT_BACKEND_URL := ""
+const DEFAULT_BACKEND_URL := "https://game-ten-kappa-96.vercel.app"
 const GEMINI_TEXT_ENDPOINT := "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent"
 const GEMINI_TTS_ENDPOINT := "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent"
 
