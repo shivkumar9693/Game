@@ -337,8 +337,6 @@ func _refresh_menu() -> void:
 				_submit("How do I say and use this phrase: %s" % String(_items[_selected_idx]["name"]))
 			else:
 				_add_chat_bubble(false, "Haan ji, %s ₹%d ka hai!" % [String(_items[_selected_idx]["name"]), int(_items[_selected_idx]["current"])])
-				var item_clip: String = "pg_greet" if _mode == "pg_owner" else ("broker_pg" if _mode == "broker_pg" else "bhaiya_item")
-				VoiceTTS.play_clip(get_parent(), item_clip, 1.0, true)
 				_talk_anim_timer = 1.4
 		)
 		_menu_vbox.add_child(btn)

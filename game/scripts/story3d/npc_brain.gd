@@ -503,8 +503,8 @@ func _emit_offline(user_text: String) -> void:
 		return
 
 	reply_ready.emit(
-		"Haan beta, ₹%d rent hai — Wi-Fi, mess khana, geyser sab included hai. Lenge ya rate kam karwana hai?" % current_p if _mode == "pg_owner" else ("Dekho bhaiya, ₹%d mein mast sasta room hai! Bolo kitna doge?" % current_p if _mode == "broker_pg" else "Haan ji, %s ₹%d ka hai! Bolo kitna doge?" % [item_name, current_p]),
-		"pg_greet" if _mode == "pg_owner" else ("broker_pg" if _mode == "broker_pg" else "bhaiya_item"),
+		"Haan beta, ₹%d rent hai — Wi-Fi, mess khana, geyser sab included hai. Lenge ya rate kam karwana hai?" % current_p if _mode == "pg_owner" else "Haan ji, %s ₹%d ka hai! Bolo kitna loge?" % [item_name, current_p],
+		"",
 		-1,
 		-1,
 		false
@@ -527,11 +527,7 @@ func _pick_mood_clip(new_offer: int, deal_price: int) -> String:
 		if "room" in low or "kamra" in low or "bath" in low or "ac" in low:
 			return "pg_room"
 		return "pg_greet"
-	if _mode == "broker_pg":
-		return "broker_pg"
-	if _mode == "park_friend":
-		return ""
-	return "bhaiya_item"
+	return ""
 
 
 func _extract_number(txt: String) -> int:
