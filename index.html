@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon-192.svg" />
+    <title>Bhasha Yatra 3D — Travel India &amp; Speak Their Language</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-stage">
+        <canvas id="game-canvas"></canvas>
+        <div id="ui-layer"></div>
+      </div>
+      <div id="rotate-overlay" aria-live="polite">
+        <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rotate-icon"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><rect width="8" height="12" x="8" y="6" rx="1"/></svg>
+        <h2>Rotate your phone to landscape</h2>
+        <p>Bhasha Yatra 3D plays in fullscreen landscape mode.</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,29 +1,34 @@
-# Gully Royale
+# Bhasha Yatra 3D — Language Travel Game
 
-An offline-first desi mobile battle royale set in an Indian colony, built with **Godot 4** and **FastAPI** (deployed on free tiers).
+> *Travel the world. Meet people. Speak their language.*
 
-## Project Structure
+A **3D** browser & installable PWA language-learning adventure built with **Three.js + TypeScript + Vite** and a **Node.js + Express + Gemini** backend.
 
-```text
-.
-├── game/                   # Godot 4 project (GDScript, 2D top-down)
-│   ├── assets/             # Fonts, themes, icons, sprites, audio
-│   ├── data/               # JSON / Resource definitions for weapons, bots, missions
-│   ├── scenes/             # Godot scenes (.tscn)
-│   └── scripts/            # Modular GDScript files (one responsibility per script)
-├── backend/                # FastAPI + Turso (libSQL) serverless backend (added in Step 7)
-├── .env.example            # Environment variable template (copy to .env, never commit secrets)
-└── .gitignore              # Git ignore rules for Godot 4 and Python
+## Features Implemented
+- **3D Scenes**:
+  - **TrainScene** (Delhi → Jaipur Express compartment with moving 3D parallax scenery, 2 passenger NPCs, aisle walking, and arrival transition)
+  - **CityScene** (3D Jaipur with 4 zones: Railway Station, Chai Stall, Johari Market, Central Park; 5 NPCs; building colliders)
+- **Mobile & Desktop Controls**:
+  - Keyboard (`WASD` / Arrows + `E` / `Space` + `Esc`) and Touch (dynamic left virtual joystick, 360° touch swipe camera look, large `TALK` button, fullscreen + landscape orientation lock, portrait rotate overlay)
+- **Offline-First + Gemini AI Dialogue**:
+  - Scripted Hindi learning turns (`src/data/phrases.hi.json`), Devanagari + toggleable Romanization + English translation, hints, and `hi-IN` Web Speech input & voice output
+  - Live `/api/npc-chat` Gemini structured JSON responses with gentle corrections, new vocabulary extraction, and 8s timeout fallback
+- **Progression & PWA**:
+  - 10 Jaipur missions (`src/data/missions.json`), 7 achievements (`src/data/achievements.json`), per-NPC friendship memory (`1–5`), Language Passport (Vocabulary Flashcards, Travel Journal, Offline Quiz), Daily Challenge (2x XP), and offline-capable PWA (`public/manifest.webmanifest`, `public/sw.js`)
+
+## Local Development
+1. Copy `.env.example` to `.env` and add `GEMINI_API_KEY=...` (never commit `.env`).
+2. Install & run:
+   ```bash
+   npm install
+   npm run dev
+   ```
+   - Frontend: `http://localhost:5173`
+   - API Server: `http://localhost:3001`
+
+## Production Build & Deploy (Render / Railway / Cloud Run)
+```bash
+npm run build
+npm start
 ```
-
-## How to Run (Step 1: Desktop)
-
-1. Open **Godot 4** (4.2 or newer recommended).
-2. Click **Import** and select `game/project.godot`.
-3. Press **F5** (or click the **Run Project** play button in the top-right).
-4. Verify the **Main Menu** opens with **Play**, **Daily Rewards**, **Profile**, and **Settings** buttons.
-5. Click **Play** to load the empty map scene (`res://scenes/map.tscn`).
-
-## Fonts Note
-
-The UI theme (`game/assets/theme/gully_theme.tres`) uses a Godot `SystemFont` configured to prefer rounded system fonts (`Fredoka`, `Nunito`, `Quicksand`, `Varela Round`, `Arial Rounded MT Bold`, `Comic Sans MS`). Before exporting for Web/Android in later steps, drop a free SIL OFL rounded `.ttf` font (such as Fredoka or Nunito) into `game/assets/fonts/` and assign it in `gully_theme.tres` so typography stays identical across all devices.
+The Express server serves the static `dist/` build and `/api/*` endpoints (rate-limited at 30 requests/minute per IP) on `PORT` (default `3001`). Set `GEMINI_API_KEY` and `GEMINI_MODEL` in your host's environment variables.

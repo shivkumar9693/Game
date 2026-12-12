@@ -1,0 +1,44 @@
+[
+  {
+    "id": "first_word",
+    "title": "First Word",
+    "description": "Learn your very first Hindi word.",
+    "icon": "book-open"
+  },
+  {
+    "id": "chai_lover",
+    "title": "Chai Lover",
+    "description": "Talk to Ramesh Bhaiya at the chai stall 3 times.",
+    "icon": "coffee"
+  },
+  {
+    "id": "bargain_master",
+    "title": "Bargain Master",
+    "description": "Complete Meena Aunty's market bargaining mission.",
+    "icon": "shopping-bag"
+  },
+  {
+    "id": "chatterbox",
+    "title": "Chatterbox",
+    "description": "Have 10 NPC conversations.",
+    "icon": "message-circle"
+  },
+  {
+    "id": "word_collector",
+    "title": "Word Collector",
+    "description": "Collect 15+ Hindi words in your vocabulary.",
+    "icon": "library"
+  },
+  {
+    "id": "best_friends",
+    "title": "Best Friends",
+    "description": "Reach friendship level 5 with any NPC.",
+    "icon": "heart"
+  },
+  {
+    "id": "jaipur_explorer",
+    "title": "Jaipur Explorer",
+    "description": "Complete all 10 Jaipur missions.",
+    "icon": "award"
+  }
+]

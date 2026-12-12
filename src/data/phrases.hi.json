@@ -1,0 +1,374 @@
+{
+  "train_elder": {
+    "greeting": {
+      "hindi": "नमस्ते बेटा! दिल्ली से जयपुर जा रहे हो?",
+      "romanized": "Namaste beta! Dilli se Jaipur ja rahe ho?",
+      "english": "Hello child! Are you going from Delhi to Jaipur?"
+    },
+    "turns": [
+      {
+        "options": [
+          {
+            "hindi": "नमस्ते अंकल! जी हाँ, मैं जयपुर जा रहा हूँ।",
+            "romanized": "Namaste uncle! Ji haan, main Jaipur ja raha hoon.",
+            "english": "Hello uncle! Yes, I am going to Jaipur.",
+            "correct": true,
+            "replyHindi": "बहुत बढ़िया! जयपुर बहुत सुंदर शहर है।",
+            "replyRomanized": "Bahut badhiya! Jaipur bahut sundar shahar hai.",
+            "replyEnglish": "Very good! Jaipur is a very beautiful city.",
+            "newWords": [
+              { "word": "नमस्ते", "romanized": "namaste", "meaning": "hello / greetings" },
+              { "word": "हाँ", "romanized": "haan", "meaning": "yes" }
+            ],
+            "missionId": "first_namaste"
+          },
+          {
+            "hindi": "चाय कितने की है?",
+            "romanized": "Chai kitne ki hai?",
+            "english": "How much is the tea?",
+            "correct": false,
+            "correction": "We just met! Start with a greeting like 'Namaste uncle!' first.",
+            "better": "नमस्ते अंकल! जी हाँ, मैं जयपुर जा रहा हूँ।"
+          },
+          {
+            "hindi": "बाय अंकल।",
+            "romanized": "Bye uncle.",
+            "english": "Bye uncle.",
+            "correct": false,
+            "correction": "In Hindi, greet politely with 'Namaste' before saying goodbye!",
+            "better": "नमस्ते अंकल!"
+          }
+        ]
+      }
+    ]
+  },
+  "train_student": {
+    "greeting": {
+      "hindi": "हाय! आपका नाम क्या है? आप कहाँ से हैं?",
+      "romanized": "Hi! Aapka naam kya hai? Aap kahaan se hain?",
+      "english": "Hi! What is your name? Where are you from?"
+    },
+    "turns": [
+      {
+        "options": [
+          {
+            "hindi": "मेरा नाम आरव है। मैं दिल्ली से हूँ।",
+            "romanized": "Mera naam Aarav hai. Main Dilli se hoon.",
+            "english": "My name is Aarav. I am from Delhi.",
+            "correct": true,
+            "replyHindi": "अरे वाह! मिलकर खुशी हुई आरव। जयपुर में मज़ा आएगा!",
+            "replyRomanized": "Arre wah! Milkar khushi hui Aarav. Jaipur mein maza aayega!",
+            "replyEnglish": "Oh nice! Nice to meet you Aarav. You'll enjoy Jaipur!",
+            "newWords": [
+              { "word": "मेरा नाम", "romanized": "mera naam", "meaning": "my name" },
+              { "word": "कहाँ", "romanized": "kahaan", "meaning": "where" }
+            ],
+            "missionId": "introduce_yourself"
+          },
+          {
+            "hindi": "दस रुपये लो।",
+            "romanized": "Das rupaye lo.",
+            "english": "Take ten rupees.",
+            "correct": false,
+            "correction": "She asked your name! Say 'Mera naam ... hai.'",
+            "better": "मेरा नाम आरव है। मैं दिल्ली से हूँ।"
+          },
+          {
+            "hindi": "ट्रेन कब आएगी?",
+            "romanized": "Train kab aayegi?",
+            "english": "When will the train arrive?",
+            "correct": false,
+            "correction": "Answer her introduction first with 'Mera naam ... hai.'",
+            "better": "मेरा नाम आरव है।"
+          }
+        ]
+      }
+    ]
+  },
+  "chai_wala": {
+    "greeting": {
+      "hindi": "नमस्ते! गरम मसाला चाय पीओगे? क्या चाहिए?",
+      "romanized": "Namaste! Garam masala chai piyoge? Kya chahiye?",
+      "english": "Hello! Will you drink hot masala tea? What do you want?"
+    },
+    "turns": [
+      {
+        "options": [
+          {
+            "hindi": "मुझे एक चाय चाहिए।",
+            "romanized": "Mujhe ek chai chahiye.",
+            "english": "I want one tea.",
+            "correct": true,
+            "replyHindi": "वाह! एक गरम चाय, अभी देता हूँ।",
+            "replyRomanized": "Wah! Ek garam chai, abhi deta hoon.",
+            "replyEnglish": "Great! One hot tea, giving right now.",
+            "newWords": [
+              { "word": "चाय", "romanized": "chai", "meaning": "tea" },
+              { "word": "चाहिए", "romanized": "chahiye", "meaning": "want / need" }
+            ],
+            "missionId": "first_chai"
+          },
+          {
+            "hindi": "पाँच किलो आलू दो।",
+            "romanized": "Paanch kilo aaloo do.",
+            "english": "Give five kilos of potatoes.",
+            "correct": false,
+            "correction": "Haha, this is a chai stall! Ask for 'Mujhe ek chai chahiye.'",
+            "better": "मुझे एक चाय चाहिए।"
+          },
+          {
+            "hindi": "पार्क किधर है?",
+            "romanized": "Park kidhar hai?",
+            "english": "Where is the park?",
+            "correct": false,
+            "correction": "Try ordering a tea first: 'Mujhe ek chai chahiye.'",
+            "better": "मुझे एक चाय चाहिए।"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "hindi": "कितने रुपये हुए? धन्यवाद!",
+            "romanized": "Kitne rupaye hue? Dhanyavaad!",
+            "english": "How many rupees? Thank you!",
+            "correct": true,
+            "replyHindi": "सिर्फ़ दस रुपये भाई! फिर आना!",
+            "replyRomanized": "Sirf das rupaye bhai! Phir aana!",
+            "replyEnglish": "Only ten rupees brother! Come again!",
+            "newWords": [
+              { "word": "कितने", "romanized": "kitne", "meaning": "how much / how many" },
+              { "word": "रुपये", "romanized": "rupaye", "meaning": "rupees" },
+              { "word": "धन्यवाद", "romanized": "dhanyavaad", "meaning": "thank you" }
+            ],
+            "missionId": "how_much"
+          },
+          {
+            "hindi": "एक सौ दो।",
+            "romanized": "Ek sau do.",
+            "english": "One hundred two.",
+            "correct": false,
+            "correction": "Ask the price politely using 'Kitne rupaye hue?'",
+            "better": "कितने रुपये हुए?"
+          },
+          {
+            "hindi": "नहीं चाहिए।",
+            "romanized": "Nahi chahiye.",
+            "english": "Don't want it.",
+            "correct": false,
+            "correction": "Try asking 'Kitne rupaye hue?' to pay for your chai!",
+            "better": "कितने रुपये हुए?"
+          }
+        ]
+      }
+    ]
+  },
+  "railway_officer": {
+    "greeting": {
+      "hindi": "नमस्ते यात्री! जयपुर जंक्शन पर स्वागत है। कोई मदद चाहिए?",
+      "romanized": "Namaste yatri! Jaipur Junction par swagat hai. Koi madad chahiye?",
+      "english": "Hello traveler! Welcome to Jaipur Junction. Need any help?"
+    },
+    "turns": [
+      {
+        "options": [
+          {
+            "hindi": "बाहर जाने का रास्ता किधर है?",
+            "romanized": "Baahar jaane ka raasta kidhar hai?",
+            "english": "Which way is the exit?",
+            "correct": true,
+            "replyHindi": "सीधे आगे जाइए, वहाँ ऑटो स्टैंड और बाज़ार है।",
+            "replyRomanized": "Seedhe aage jaaiye, wahaan auto stand aur bazaar hai.",
+            "replyEnglish": "Go straight ahead, there is the auto stand and market.",
+            "newWords": [
+              { "word": "रास्ता", "romanized": "raasta", "meaning": "way / road" },
+              { "word": "सीधे", "romanized": "seedhe", "meaning": "straight" }
+            ],
+            "missionId": "find_station_exit"
+          },
+          {
+            "hindi": "टमाटर कैसे दिए?",
+            "romanized": "Tamatar kaise diye?",
+            "english": "How much for tomatoes?",
+            "correct": false,
+            "correction": "He is the Station Master! Ask 'Baahar jaane ka raasta kidhar hai?'",
+            "better": "बाहर जाने का रास्ता किधर है?"
+          },
+          {
+            "hindi": "मुझे नींद आ रही है।",
+            "romanized": "Mujhe neend aa rahi hai.",
+            "english": "I am feeling sleepy.",
+            "correct": false,
+            "correction": "Ask him for directions to the exit: 'Baahar jaane ka raasta kidhar hai?'",
+            "better": "बाहर जाने का रास्ता किधर है?"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "hindi": "दिल्ली की ट्रेन किस प्लेटफ़ॉर्म पर आएगी?",
+            "romanized": "Dilli ki train kis platform par aayegi?",
+            "english": "Which platform will the Delhi train arrive on?",
+            "correct": true,
+            "replyHindi": "प्लेटफ़ॉर्म नंबर एक पर शाम पाँच बजे आएगी।",
+            "replyRomanized": "Platform number ek par shaam paanch baje aayegi.",
+            "replyEnglish": "It will arrive on platform number 1 at 5 PM.",
+            "newWords": [
+              { "word": "शाम", "romanized": "shaam", "meaning": "evening" },
+              { "word": "एक", "romanized": "ek", "meaning": "one" }
+            ],
+            "missionId": "which_platform"
+          },
+          {
+            "hindi": "कम करो भाई।",
+            "romanized": "Kam karo bhai.",
+            "english": "Reduce the price brother.",
+            "correct": false,
+            "correction": "Ask about the platform with 'Kis platform par aayegi?'",
+            "better": "दिल्ली की ट्रेन किस प्लेटफ़ॉर्म पर आएगी?"
+          },
+          {
+            "hindi": "एक समोसा दो।",
+            "romanized": "Ek samosa do.",
+            "english": "Give one samosa.",
+            "correct": false,
+            "correction": "Ask about the train platform: 'Kis platform par aayegi?'",
+            "better": "किस प्लेटफ़ॉर्म पर आएगी?"
+          }
+        ]
+      }
+    ]
+  },
+  "auto_driver": {
+    "greeting": {
+      "hindi": "हाँ भाई साहब! ऑटो चाहिए? कहाँ जाना है?",
+      "romanized": "Haan bhai sahab! Auto chahiye? Kahaan jaana hai?",
+      "english": "Yes brother! Need an auto? Where do you want to go?"
+    },
+    "turns": [
+      {
+        "options": [
+          {
+            "hindi": "मुझे जौहरी बाज़ार जाना है। मीटर से चलोगे?",
+            "romanized": "Mujhe Johari Bazaar jaana hai. Meter se chaloge?",
+            "english": "I want to go to Johari Market. Will you go by meter?",
+            "correct": true,
+            "replyHindi": "बिल्कुल साहब! बैठिए, दस मिनट में पहुँचा दूँगा।",
+            "replyRomanized": "Bilkul sahab! Baithiye, das minute mein pahuncha doonga.",
+            "replyEnglish": "Of course sir! Sit, I will get you there in ten minutes.",
+            "newWords": [
+              { "word": "जाना है", "romanized": "jaana hai", "meaning": "want to go" },
+              { "word": "बाज़ार", "romanized": "bazaar", "meaning": "market" }
+            ],
+            "missionId": "auto_ride"
+          },
+          {
+            "hindi": "मेरा नाम सुनील है।",
+            "romanized": "Mera naam Sunil hai.",
+            "english": "My name is Sunil.",
+            "correct": false,
+            "correction": "Tell him your destination: 'Mujhe Johari Bazaar jaana hai.'",
+            "better": "मुझे जौहरी बाज़ार जाना है।"
+          },
+          {
+            "hindi": "चाय बहुत अच्छी है।",
+            "romanized": "Chai bahut acchi hai.",
+            "english": "The tea is very good.",
+            "correct": false,
+            "correction": "Tell him where you want to go: 'Mujhe ... jaana hai.'",
+            "better": "मुझे बाज़ार जाना है।"
+          }
+        ]
+      }
+    ]
+  },
+  "shopkeeper": {
+    "greeting": {
+      "hindi": "आइए बेटा! ताज़ी सब्ज़ियाँ हैं। क्या लेना है?",
+      "romanized": "Aaiye beta! Taazi sabziyaan hain. Kya lena hai?",
+      "english": "Come child! Fresh vegetables are here. What do you want to buy?"
+    },
+    "turns": [
+      {
+        "options": [
+          {
+            "hindi": "टमाटर कैसे दिए? थोड़ा कम कीजिए आंटी!",
+            "romanized": "Tamatar kaise diye? Thoda kam kijiye aunty!",
+            "english": "How much for tomatoes? Please reduce a bit aunty!",
+            "correct": true,
+            "replyHindi": "अरे बड़े होशियार हो! चलो तीस रुपये किलो ले लो।",
+            "replyRomanized": "Arre bade hoshiyaar ho! Chalo tees rupaye kilo le lo.",
+            "replyEnglish": "Oh you're smart! Okay take them for thirty rupees a kilo.",
+            "newWords": [
+              { "word": "ताज़ी", "romanized": "taazi", "meaning": "fresh" },
+              { "word": "कम कीजिए", "romanized": "kam kijiye", "meaning": "please reduce (price)" },
+              { "word": "तीस", "romanized": "tees", "meaning": "thirty" }
+            ],
+            "missionId": "local_shopping"
+          },
+          {
+            "hindi": "सीधे आगे जाइए।",
+            "romanized": "Seedhe aage jaaiye.",
+            "english": "Go straight ahead.",
+            "correct": false,
+            "correction": "You're at the market! Ask the price and bargain with 'Thoda kam kijiye!'",
+            "better": "टमाटर कैसे दिए? थोड़ा कम कीजिए!"
+          },
+          {
+            "hindi": "ट्रेन छूट गई।",
+            "romanized": "Train chhoot gayi.",
+            "english": "Missed the train.",
+            "correct": false,
+            "correction": "Try bargaining for vegetables: 'Tamatar kaise diye? Thoda kam kijiye!'",
+            "better": "टमाटर कैसे दिए?"
+          }
+        ]
+      }
+    ]
+  },
+  "college_student": {
+    "greeting": {
+      "hindi": "अरे दोस्त! कैसा चल रहा है? जयपुर पसंद आया?",
+      "romanized": "Arre dost! Kaisa chal raha hai? Jaipur pasand aaya?",
+      "english": "Hey friend! How is it going? Did you like Jaipur?"
+    },
+    "turns": [
+      {
+        "options": [
+          {
+            "hindi": "सब बढ़िया दोस्त! जयपुर एकदम मस्त है!",
+            "romanized": "Sab badhiya dost! Jaipur ekdum mast hai!",
+            "english": "All great friend! Jaipur is super awesome!",
+            "correct": true,
+            "replyHindi": "झकास! अब तुम पक्के जयपुरी बन गए हो दोस्त!",
+            "replyRomanized": "Jhakaas! Ab tum pakke Jaipuri ban gaye ho dost!",
+            "replyEnglish": "Awesome! Now you have become a true Jaipuri friend!",
+            "newWords": [
+              { "word": "दोस्त", "romanized": "dost", "meaning": "friend" },
+              { "word": "बढ़िया", "romanized": "badhiya", "meaning": "great / fine" },
+              { "word": "मस्त", "romanized": "mast", "meaning": "awesome" }
+            ],
+            "missionId": "make_a_friend"
+          },
+          {
+            "hindi": "प्लेटफ़ॉर्म नंबर दो।",
+            "romanized": "Platform number do.",
+            "english": "Platform number two.",
+            "correct": false,
+            "correction": "He's your park buddy! Reply casually with 'Sab badhiya dost!'",
+            "better": "सब बढ़िया दोस्त! जयपुर मस्त है!"
+          },
+          {
+            "hindi": "दस रुपये।",
+            "romanized": "Das rupaye.",
+            "english": "Ten rupees.",
+            "correct": false,
+            "correction": "Tell him how you're doing: 'Sab badhiya dost!'",
+            "better": "सब बढ़िया दोस्त!"
+          }
+        ]
+      }
+    ]
+  }
+}

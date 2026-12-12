@@ -1,26 +1,7 @@
-# Godot 4
-.godot/
-*.tmp
-*.log
-*.translation
-.export/
-builds/
-game/android/
-game/ios/
-
-# Python / FastAPI
-__pycache__/
-*.py[cod]
-*$py.class
-*.egg-info/
-.Python
-.venv/
-venv/
-ENV/
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-.vercel/
+# Dependencies & Build
+node_modules/
+dist/
+*.tsbuildinfo
 
 # Environment secrets
 .env
@@ -30,6 +11,6 @@ ENV/
 # OS / Editors
 .DS_Store
 Thumbs.db
-*.swp
+*.log
 .vscode/
 .idea/

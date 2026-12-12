@@ -1,0 +1,92 @@
+[
+  {
+    "id": "first_namaste",
+    "number": 1,
+    "title": "First Namaste",
+    "objective": "Greet a train passenger",
+    "npcId": "train_elder",
+    "xp": 10,
+    "category": "Greetings"
+  },
+  {
+    "id": "introduce_yourself",
+    "number": 2,
+    "title": "Introduce Yourself",
+    "objective": "Say your name and where you're from",
+    "npcId": "train_student",
+    "xp": 20,
+    "category": "Social"
+  },
+  {
+    "id": "first_chai",
+    "number": 3,
+    "title": "First Chai",
+    "objective": "Order a chai",
+    "npcId": "chai_wala",
+    "xp": 20,
+    "category": "Shopping"
+  },
+  {
+    "id": "how_much",
+    "number": 4,
+    "title": "How Much?",
+    "objective": "Ask the price and pay",
+    "npcId": "chai_wala",
+    "xp": 20,
+    "category": "Shopping"
+  },
+  {
+    "id": "find_station_exit",
+    "number": 5,
+    "title": "Find the Station Exit",
+    "objective": "Ask for directions",
+    "npcId": "railway_officer",
+    "xp": 30,
+    "category": "Transport"
+  },
+  {
+    "id": "auto_ride",
+    "number": 6,
+    "title": "Auto Ride",
+    "objective": "Tell the driver your destination",
+    "npcId": "auto_driver",
+    "xp": 30,
+    "category": "Transport"
+  },
+  {
+    "id": "which_platform",
+    "number": 7,
+    "title": "Which Platform?",
+    "objective": "Ask the officer about a train",
+    "npcId": "railway_officer",
+    "xp": 30,
+    "category": "Transport"
+  },
+  {
+    "id": "local_shopping",
+    "number": 8,
+    "title": "Local Shopping",
+    "objective": "Buy vegetables and bargain",
+    "npcId": "shopkeeper",
+    "xp": 40,
+    "category": "Shopping"
+  },
+  {
+    "id": "make_a_friend",
+    "number": 9,
+    "title": "Make a Friend",
+    "objective": "Have a conversation in the park",
+    "npcId": "college_student",
+    "xp": 50,
+    "category": "Social"
+  },
+  {
+    "id": "complete_journey",
+    "number": 10,
+    "title": "Complete the Journey",
+    "objective": "Finish all Jaipur missions",
+    "npcId": "college_student",
+    "xp": 100,
+    "category": "Bonus"
+  }
+]
