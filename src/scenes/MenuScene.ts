@@ -1,3 +1,4 @@
+import citiesJson from "../data/cities.json";
 import { AudioManager } from "../systems/AudioManager";
 import { MissionManager } from "../systems/MissionManager";
 import { NpcMemory } from "../systems/NpcMemory";
@@ -9,13 +10,14 @@ export class MenuScene {
   private root: HTMLElement;
   private el: HTMLDivElement | null = null;
   private scaleManager: ScaleManager;
-  private onStartGame: () => void;
+  private onStartGame: (cityId: string) => void;
   private onOpenPassport: () => void;
+  private selectedCityId = "jaipur";
 
   constructor(
     uiRoot: HTMLElement,
     scaleManager: ScaleManager,
-    callbacks: { onStartGame: () => void; onOpenPassport: () => void }
+    callbacks: { onStartGame: (cityId: string) => void; onOpenPassport: () => void }
   ) {
     this.root = uiRoot;
     this.scaleManager = scaleManager;
@@ -78,14 +80,93 @@ export class MenuScene {
       )
     );
 
-    const btnRow = document.createElement("div");
-    Object.assign(btnRow.style, { display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap", marginTop: "4px" });
+    const cities = citiesJson as Array<{
+      id: string;
+      name: string;
+      state: string;
+      language: string;
+      trainName: string;
+    }>;
+
+    const searchInput = document.createElement("input");
+    searchInput.type = "text";
+    searchInput.placeholder = `Search all ${cities.length} Indian States, cities, or languages...`;
+    Object.assign(searchInput.style, {
+      padding: "8px 12px",
+      borderRadius: "10px",
+      border: "1px solid rgba(255,255,255,0.2)",
+      background: "rgba(30, 41, 59, 0.88)",
+      color: "#f8fafc",
+      fontSize: "13px",
+      width: "100%",
+      boxSizing: "border-box",
+    });
+
+    const cityPicker = document.createElement("div");
+    Object.assign(cityPicker.style, {
+      display: "grid",
+      gridTemplateColumns: "repeat(auto-fill, minmax(126px, 1fr))",
+      gap: "7px",
+      maxHeight: "160px",
+      overflowY: "auto",
+      paddingRight: "4px",
+    });
 
     const playBtn = document.createElement("button");
     playBtn.className = "btn btn-primary";
     playBtn.style.fontSize = "16px";
     playBtn.style.padding = "12px 24px";
-    playBtn.append(createIcon("train", 18), document.createTextNode("Board Train (Delhi - Jaipur)"));
+
+    const updatePlayLabel = () => {
+      const sel = cities.find((c) => c.id === this.selectedCityId) ?? cities[0];
+      playBtn.innerHTML = "";
+      playBtn.append(
+        createIcon("train", 18),
+        document.createTextNode(`Board ${sel.trainName} (${sel.state})`)
+      );
+    };
+
+    const renderCityChips = () => {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = q
+        ? cities.filter(
+            (c) =>
+              c.name.toLowerCase().includes(q) ||
+              c.state.toLowerCase().includes(q) ||
+              c.language.toLowerCase().includes(q)
+          )
+        : cities;
+
+      cityPicker.innerHTML = "";
+      for (const c of filtered) {
+        const active = c.id === this.selectedCityId;
+        const chip = document.createElement("button");
+        chip.className = "btn";
+        Object.assign(chip.style, {
+          flexDirection: "column",
+          gap: "2px",
+          padding: "7px 8px",
+          fontSize: "12px",
+          background: active ? "rgba(234, 88, 12, 0.9)" : "rgba(30, 41, 59, 0.85)",
+          border: active ? "1.5px solid #fbbf24" : "1px solid rgba(255,255,255,0.16)",
+        });
+        chip.innerHTML = `<span style="font-weight:700;font-size:12px">${c.state}</span><span style="font-size:11px;color:#e2e8f0">${c.name}</span><span style="font-size:10px;color:${active ? "#fef3c7" : "#5eead4"}">${c.language}</span>`;
+        chip.onclick = () => {
+          AudioManager.playClick();
+          this.selectedCityId = c.id;
+          renderCityChips();
+          updatePlayLabel();
+        };
+        cityPicker.appendChild(chip);
+      }
+    };
+    searchInput.addEventListener("input", renderCityChips);
+    renderCityChips();
+    updatePlayLabel();
+
+    const btnRow = document.createElement("div");
+    Object.assign(btnRow.style, { display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap", marginTop: "4px" });
+
     playBtn.onclick = () => {
       AudioManager.unlock();
       AudioManager.playClick();
@@ -93,7 +174,7 @@ export class MenuScene {
         this.scaleManager.requestLandscapeFullscreen();
       }
       this.hide();
-      this.onStartGame();
+      this.onStartGame(this.selectedCityId);
     };
 
     const passBtn = document.createElement("button");
@@ -116,7 +197,7 @@ export class MenuScene {
     };
 
     btnRow.append(playBtn, passBtn, setBtn);
-    card.append(brand, tag, stats, dailyBox, btnRow);
+    card.append(brand, tag, stats, dailyBox, searchInput, cityPicker, btnRow);
 
     if (this.scaleManager.isIosSafari() && !localStorage.getItem("ios_a2hs_seen")) {
       const hint = document.createElement("div");

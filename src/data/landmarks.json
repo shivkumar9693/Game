@@ -1,0 +1,170 @@
+{
+  "jaipur": [
+    {
+      "id": "jaipur_station",
+      "title": "Pink City Heritage",
+      "fact": "Jaipur was painted terracotta pink in 1876 to welcome guests — a symbol of hospitality.",
+      "phrase": "पधारो म्हारे देश!",
+      "romanized": "Padharo mhare des!",
+      "english": "Welcome to our land!",
+      "x": -3.8,
+      "z": 18.2
+    },
+    {
+      "id": "jaipur_chai",
+      "title": "Kulhad Chai Culture",
+      "fact": "In Rajasthan, hot masala chai is served in baked clay cups called kulhads for an earthy aroma.",
+      "phrase": "एक गरम कुल्हड़ चाय देना",
+      "romanized": "Ek garam kulhad chai dena",
+      "english": "Give me one hot clay-cup chai",
+      "x": 11.2,
+      "z": -6.0
+    },
+    {
+      "id": "jaipur_market",
+      "title": "Johari Bazaar Gems",
+      "fact": "Johari Bazaar is one of India's oldest jewelry and Bandhani textile markets.",
+      "phrase": "यह कितने का है?",
+      "romanized": "Yeh kitne ka hai?",
+      "english": "How much does this cost?",
+      "x": 13.5,
+      "z": 12.0
+    },
+    {
+      "id": "jaipur_park",
+      "title": "Central Park Walk",
+      "fact": "Jaipur's Central Park features a 4 km lush jogging track and a giant stone fountain.",
+      "phrase": "यहाँ का मौसम बहुत अच्छा है",
+      "romanized": "Yahan ka mausam bahut accha hai",
+      "english": "The weather here is very nice",
+      "x": -16.2,
+      "z": -15.5
+    }
+  ],
+  "bengaluru": [
+    {
+      "id": "blr_station",
+      "title": "Majestic Hub",
+      "fact": "Kempegowda Bus & Rail Hub (Majestic) connects every corner of Bengaluru by metro and bus.",
+      "phrase": "ಮೆಟ್ರೋ ಸ್ಟೇಷನ್ ಎಲ್ಲಿದೆ?",
+      "romanized": "Metro station ellide?",
+      "english": "Where is the metro station?",
+      "x": -3.8,
+      "z": 18.2
+    },
+    {
+      "id": "blr_coffee",
+      "title": "Darshini Filter Coffee",
+      "fact": "Bengaluru's standing Darshinis serve frothy brass-tumbler filter coffee and crispy masala dosa.",
+      "phrase": "ಒಂದು ಸ್ಟ್ರಾಂಗ್ ಫಿಲ್ಟರ್ ಕಾಫಿ ಕೊಡಿ",
+      "romanized": "Ondu strong filter coffee kodi",
+      "english": "Please give one strong filter coffee",
+      "x": 11.2,
+      "z": -6.0
+    },
+    {
+      "id": "blr_market",
+      "title": "Commercial Street",
+      "fact": "Commercial Street is famous for bargaining on clothes, shoes, and street snacks.",
+      "phrase": "ಸ್ವಲ್ಪ ಕಡಿಮೆ ಮಾಡಿ",
+      "romanized": "Swalpa kadime maadi",
+      "english": "Please reduce the price a little",
+      "x": 13.5,
+      "z": 12.0
+    },
+    {
+      "id": "blr_park",
+      "title": "Cubbon Park Canopy",
+      "fact": "Spanning 300 acres, Cubbon Park is the green lung of Bengaluru with century-old rain trees.",
+      "phrase": "ಈ ಪಾರ್ಕ್ ತುಂಬಾ ಸುಂದರವಾಗಿದೆ",
+      "romanized": "Ee park tumba sundaravagide",
+      "english": "This park is very beautiful",
+      "x": -16.2,
+      "z": -15.5
+    }
+  ],
+  "mumbai": [
+    {
+      "id": "mum_station",
+      "title": "CSMT Heritage",
+      "fact": "Chhatrapati Shivaji Maharaj Terminus is a UNESCO World Heritage Victorian-Gothic station.",
+      "phrase": "लोकल ट्रेन कधी येणार?",
+      "romanized": "Local train kadhi yenar?",
+      "english": "When will the local train arrive?",
+      "x": -3.8,
+      "z": 18.2
+    },
+    {
+      "id": "mum_vadapav",
+      "title": "Mumbai's Vada Pav",
+      "fact": "Known as Mumbai's beloved street burger, Vada Pav fuels millions of commuters every day.",
+      "phrase": "मिरची आणि चटणी द्या",
+      "romanized": "Mirchi aani chutney dya",
+      "english": "Give chilli and chutney too",
+      "x": 11.2,
+      "z": -6.0
+    },
+    {
+      "id": "mum_market",
+      "title": "Colaba Causeway",
+      "fact": "Colaba Causeway blends heritage cafes, street stalls, and coastal sea breeze.",
+      "phrase": "भाव कमी करा ना",
+      "romanized": "Bhav kami kara na",
+      "english": "Please lower the price",
+      "x": 13.5,
+      "z": 12.0
+    },
+    {
+      "id": "mum_park",
+      "title": "Marine Breeze",
+      "fact": "Locals gather along Mumbai's sea-facing promenades every evening to watch the sunset.",
+      "phrase": "मुंबई खूप छान आहे",
+      "romanized": "Mumbai khoop chhaan ahe",
+      "english": "Mumbai is very awesome",
+      "x": -16.2,
+      "z": -15.5
+    }
+  ],
+  "chennai": [
+    {
+      "id": "che_station",
+      "title": "Chennai Central",
+      "fact": "Built in 1873, Chennai Central's iconic red-brick clock tower welcomes travelers from across India.",
+      "phrase": "ரயில் எத்தனை மணிக்கு வரும்?",
+      "romanized": "Rayil etthanai manikku varum?",
+      "english": "What time will the train arrive?",
+      "x": -3.8,
+      "z": 18.2
+    },
+    {
+      "id": "che_kaapi",
+      "title": "Degree Filter Kaapi",
+      "fact": "Authentic Mylapore filter kaapi is poured back and forth between a davara and tumbler for thick foam.",
+      "phrase": "சர்க்கரை கம்மியா போடுங்க",
+      "romanized": "Sarkarai kammiya podunga",
+      "english": "Please put less sugar",
+      "x": 11.2,
+      "z": -6.0
+    },
+    {
+      "id": "che_market",
+      "title": "T. Nagar Bazaar",
+      "fact": "T. Nagar is South India's busiest shopping district for silk sarees and gold jewelry.",
+      "phrase": "இதோட விலை என்ன?",
+      "romanized": "Idhoda vilai enna?",
+      "english": "What is the price of this?",
+      "x": 13.5,
+      "z": 12.0
+    },
+    {
+      "id": "che_park",
+      "title": "Marina Breeze",
+      "fact": "Chennai's Marina coastline is one of the longest urban beaches in the world.",
+      "phrase": "சென்னை ரொம்ப அழகா இருக்கு",
+      "romanized": "Chennai romba azhaga irukku",
+      "english": "Chennai is very beautiful",
+      "x": -16.2,
+      "z": -15.5
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import "./style.css";
 import * as THREE from "three";
+import citiesJson from "./data/cities.json";
 import { CityScene } from "./scenes/CityScene";
 import { MenuScene } from "./scenes/MenuScene";
 import { PassportScene } from "./scenes/PassportScene";
@@ -10,6 +11,8 @@ import { SaveManager } from "./systems/SaveManager";
 import { ScaleManager } from "./systems/ScaleManager";
 import { DialogueBox } from "./ui/DialogueBox";
 import { Hud } from "./ui/Hud";
+import { LandmarkPopup } from "./ui/LandmarkPopup";
+import { Minimap } from "./ui/Minimap";
 
 const canvas = document.getElementById("game-canvas") as HTMLCanvasElement;
 const stageEl = document.getElementById("game-stage") as HTMLElement;
@@ -39,6 +42,7 @@ function resizeRenderer(): void {
 
 let isPaused = false;
 let currentMode: "menu" | "train" | "city" = "menu";
+let activeCityId = "jaipur";
 let trainScene: TrainScene | null = null;
 let cityScene: CityScene | null = null;
 let menuPreviewScene: CityScene | null = null;
@@ -55,8 +59,12 @@ inputManager.setEnabled(false);
 const hud = new Hud(uiRoot, scaleManager, {
   onPassport: () => {
     inputManager.setEnabled(false);
+    minimap.setVisible(false);
     passportScene.open(() => {
       hud.refresh();
+      if (currentMode === "city" && !dialogueBox.isOpen()) {
+        minimap.setVisible(true);
+      }
       if (currentMode !== "menu" && !dialogueBox.isOpen()) {
         inputManager.setEnabled(true);
       }
@@ -70,6 +78,8 @@ const hud = new Hud(uiRoot, scaleManager, {
 });
 hud.setVisible(false);
 
+const minimap = new Minimap(uiRoot);
+const landmarkPopup = new LandmarkPopup(uiRoot);
 const passportScene = new PassportScene(uiRoot);
 const dialogueBox = new DialogueBox(uiRoot, (toast) => {
   hud.showToast(toast);
@@ -77,7 +87,7 @@ const dialogueBox = new DialogueBox(uiRoot, (toast) => {
 });
 
 const menuScene = new MenuScene(uiRoot, scaleManager, {
-  onStartGame: () => startTrainScene(),
+  onStartGame: (cityId) => startTrainScene(cityId),
   onOpenPassport: () => {
     passportScene.open(() => menuScene.show());
   },
@@ -85,47 +95,59 @@ const menuScene = new MenuScene(uiRoot, scaleManager, {
 
 function openMenu(): void {
   dialogueBox.close();
+  landmarkPopup.close();
   passportScene.close();
   trainScene?.dispose();
   trainScene = null;
   cityScene = null;
   if (!menuPreviewScene) {
-    menuPreviewScene = new CityScene();
+    menuPreviewScene = new CityScene("jaipur");
   }
   currentMode = "menu";
   hud.setVisible(false);
+  minimap.setVisible(false);
   inputManager.setEnabled(false);
   resizeRenderer();
   menuScene.show();
 }
 
-function startTrainScene(): void {
+function startTrainScene(cityId = activeCityId): void {
+  activeCityId = cityId;
+  const cityCfg = (citiesJson as Array<{ id: string; name: string; trainName: string }>).find(
+    (c) => c.id === cityId
+  );
   trainScene?.dispose();
   cityScene = null;
   menuPreviewScene = null;
-  trainScene = new TrainScene();
+  trainScene = new TrainScene(cityId);
   currentMode = "train";
   hud.setVisible(true);
-  hud.setZone("Delhi -> Jaipur Express");
+  minimap.setVisible(false);
+  hud.setZone(cityCfg?.trainName ?? "Delhi -> Jaipur Express");
   hud.refresh();
   inputManager.setEnabled(true);
   resizeRenderer();
 }
 
 function startCityScene(): void {
+  const cityCfg = (citiesJson as Array<{ id: string; name: string; language: string; landmarks: { station: string } }>).find(
+    (c) => c.id === activeCityId
+  );
+  const cityName = cityCfg?.name ?? "Jaipur";
   trainScene?.dispose();
   trainScene = null;
   menuPreviewScene = null;
-  cityScene = new CityScene();
+  cityScene = new CityScene(activeCityId);
   currentMode = "city";
   const save = SaveManager.load();
-  if (!save.citiesVisited.includes("Jaipur")) {
-    save.citiesVisited.push("Jaipur");
+  if (!save.citiesVisited.includes(cityName)) {
+    save.citiesVisited.push(cityName);
     SaveManager.save();
   }
   hud.setVisible(true);
-  hud.setZone("Jaipur • Railway Station");
-  hud.showToast("Arrived in Jaipur! Explore 4 zones & talk to 5 locals!");
+  minimap.setVisible(true, `${cityName} • ${cityCfg?.language ?? "Hindi"}`);
+  hud.setZone(`${cityName} • ${cityCfg?.landmarks.station ?? "Railway Station"}`);
+  hud.showToast(`Arrived in ${cityName}! Explore 4 zones & talk to locals!`);
   hud.refresh();
   inputManager.setEnabled(true);
   resizeRenderer();
@@ -157,6 +179,8 @@ function animate(now: number): void {
   if (inputManager.consumeEscape()) {
     if (dialogueBox.isOpen()) {
       dialogueBox.close(false);
+    } else if (landmarkPopup.isOpen()) {
+      landmarkPopup.close();
     } else if (currentMode !== "menu") {
       openMenu();
     }
@@ -187,14 +211,34 @@ function animate(now: number): void {
       onPrompt: (txt) => hud.setPrompt(txt),
       onOpenDialogue: (npc) => {
         inputManager.setEnabled(false);
+        minimap.setVisible(false);
         cityScene?.startConversation(npc.id);
         dialogueBox.open(npc, () => {
           cityScene?.endConversation();
+          minimap.setVisible(true, cityScene?.getMinimapState().cityLabel ?? "RADAR");
           hud.refresh();
           inputManager.setEnabled(true);
         });
       },
+      onOpenLandmark: (lm) => {
+        inputManager.setEnabled(false);
+        minimap.setVisible(false);
+        landmarkPopup.open(
+          lm,
+          (toast) => {
+            hud.showToast(toast);
+            hud.refresh();
+          },
+          () => {
+            minimap.setVisible(true, cityScene?.getMinimapState().cityLabel ?? "RADAR");
+            hud.refresh();
+            inputManager.setEnabled(true);
+          }
+        );
+      },
     });
+    const mm = cityScene.getMinimapState();
+    minimap.update(mm.x, mm.z, mm.yaw, mm.npcs);
     renderer.render(cityScene.scene, cityScene.camera);
   } else if (menuPreviewScene) {
     menuOrbitAngle += dt * 0.14;

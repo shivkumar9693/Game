@@ -132,7 +132,19 @@ app.post("/api/npc-chat", async (req, res) => {
       : [];
 
     const missionContext = typeof body.missionContext === "string" ? body.missionContext.slice(0, 160) : "";
-    const npc = NPC_CATALOG[npcId] ?? NPC_CATALOG.chai_wala;
+    const meta = body.npcMeta && typeof body.npcMeta === "object" ? body.npcMeta : null;
+    const npc =
+      NPC_CATALOG[npcId] ??
+      (meta
+        ? {
+            id: npcId,
+            name: String(meta.name ?? "Local").slice(0, 60),
+            description: String(meta.description ?? "a friendly local").slice(0, 140),
+            personality: String(meta.personality ?? "Warm, helpful").slice(0, 100),
+            city: String(meta.city ?? "Jaipur").slice(0, 60),
+            language: String(meta.language ?? "Hindi").slice(0, 60),
+          }
+        : NPC_CATALOG.chai_wala);
     const systemPrompt = buildNpcSystemPrompt(npc, difficulty, memory, missionContext);
 
     const reply = await generateNpcReplyWithRetry(systemPrompt, history, playerText);

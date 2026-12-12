@@ -1,0 +1,597 @@
+[
+  {
+    "id": "jaipur",
+    "name": "Jaipur",
+    "state": "Rajasthan",
+    "language": "Hindi",
+    "langCode": "hi-IN",
+    "trainName": "Delhi -> Jaipur Express",
+    "stallItem": "Kulhad Chai",
+    "greeting": { "hindi": "खम्मा घणी! पधारो म्हारे देश!", "romanized": "Khamma Ghani! Padharo mhare des!", "english": "Hello! Welcome to Rajasthan!" },
+    "palette": { "ground": 14075817, "stationWall": 12730636, "stationTrim": 16487228, "houseA": 16622767, "houseB": 16628340, "houseC": 16702931, "marketWall": 16478597 },
+    "landmarks": { "station": "JAIPUR JUNCTION", "stall": "CHAI STALL", "market": "JOHARI MARKET", "park": "CENTRAL PARK" },
+    "npcs": []
+  },
+  {
+    "id": "bengaluru",
+    "name": "Bengaluru",
+    "state": "Karnataka",
+    "language": "Kannada",
+    "langCode": "kn-IN",
+    "trainName": "KSR Bengaluru Shatabdi",
+    "stallItem": "Filter Coffee",
+    "greeting": { "hindi": "ನಮಸ್ಕಾರ! ಬಿಸಿ ಫಿಲ್ಟರ್ ಕಾಫಿ ಬೇಕಾ?", "romanized": "Namaskara! Bisi filter coffee beka?", "english": "Hello! Would you like hot filter coffee?" },
+    "palette": { "ground": 12438198, "stationWall": 14423100, "stationTrim": 16562691, "houseA": 9747412, "houseB": 12377052, "houseC": 14869218, "marketWall": 14635061 },
+    "landmarks": { "station": "MAJESTIC STATION", "stall": "DARSHINI COFFEE", "market": "COMMERCIAL ST", "park": "CUBBON PARK" },
+    "npcs": [
+      {
+        "id": "blr_coffee",
+        "name": "Manjunath Anna",
+        "description": "Cheerful Darshini filter coffee master near Majestic",
+        "location": "Darshini Coffee",
+        "personality": "Warm, brisk, loves teaching Kannada",
+        "teaches": "Kannada greetings and ordering coffee",
+        "shirtColor": "#f59e0b",
+        "pantsColor": "#1e293b",
+        "gender": "male",
+        "voicePitch": 0.70,
+        "hasGlasses": false,
+        "greyHair": false,
+        "position": { "x": 14.0, "y": 0.0, "z": -6.0 },
+        "rotationY": -0.6,
+        "greeting": { "hindi": "ನಮಸ್ಕಾರ! ಬಿಸಿ ಫಿಲ್ಟರ್ ಕಾಫಿ ಬೇಕಾ?", "romanized": "Namaskara! Bisi filter coffee beka?", "english": "Hello! Would you like hot filter coffee?" },
+        "turns": [
+          {
+            "options": [
+              {
+                "hindi": "ಹೌದು ಅಣ್ಣ, ಒಂದು ಕಾಫಿ ಕೊಡಿ",
+                "romanized": "Howdu anna, ondu coffee kodi",
+                "english": "Yes brother, please give one coffee",
+                "correct": true,
+                "replyHindi": "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ! ಇಪ್ಪತ್ತು ರೂಪಾಯಿ ಮಾತ್ರ.",
+                "replyRomanized": "Tumba chennagide! Ippattu rupaayi maatra.",
+                "replyEnglish": "Very good! Only twenty rupees.",
+                "newWords": [
+                  { "word": "ನಮಸ್ಕಾರ", "romanized": "Namaskara", "meaning": "Hello (Kannada)" },
+                  { "word": "ಹೌದು", "romanized": "Howdu", "meaning": "Yes (Kannada)" },
+                  { "word": "ಕೊಡಿ", "romanized": "Kodi", "meaning": "Please give (Kannada)" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "blr_auto",
+        "name": "Karthik",
+        "description": "Friendly Bengaluru auto driver outside Majestic",
+        "location": "Majestic Exit",
+        "personality": "Street-smart, helpful",
+        "teaches": "Kannada directions & auto rides",
+        "shirtColor": "#16a34a",
+        "pantsColor": "#334155",
+        "gender": "male",
+        "voicePitch": 0.74,
+        "hasGlasses": false,
+        "greyHair": false,
+        "position": { "x": -7.5, "y": 0.0, "z": 12.0 },
+        "rotationY": 0.4,
+        "greeting": { "hindi": "ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕು ಸರ್?", "romanized": "Ellige hogabeku sir?", "english": "Where do you want to go, sir?" },
+        "turns": [
+          {
+            "options": [
+              {
+                "hindi": "ಕಬ್ಬನ್ ಪಾರ್ಕ್‌ಗೆ ಹೋಗಬೇಕು, ಮೀಟರ್ ಹಾಕಿ",
+                "romanized": "Cubbon Park-ge hogabeku, meter haaki",
+                "english": "Need to go to Cubbon Park, put the meter on",
+                "correct": true,
+                "replyHindi": "ಸರಿ ಸರ್, ಬನ್ನಿ ಕೂತ್ಕೊಳ್ಳಿ!",
+                "replyRomanized": "Sari sir, banni koothkolli!",
+                "replyEnglish": "Okay sir, come sit inside!",
+                "newWords": [
+                  { "word": "ಎಲ್ಲಿಗೆ", "romanized": "Ellige", "meaning": "Where to (Kannada)" },
+                  { "word": "ಬನ್ನಿ", "romanized": "Banni", "meaning": "Come (Kannada)" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "blr_park",
+        "name": "Divya",
+        "description": "Tech student relaxing in Cubbon Park",
+        "location": "Cubbon Park",
+        "personality": "Friendly, patient",
+        "teaches": "Casual Kannada introductions",
+        "shirtColor": "#ec4899",
+        "pantsColor": "#1e293b",
+        "gender": "female",
+        "voicePitch": 1.06,
+        "hasGlasses": true,
+        "greyHair": false,
+        "position": { "x": -18.0, "y": 0.0, "z": -14.0 },
+        "rotationY": 0.8,
+        "greeting": { "hindi": "ನಮಸ್ಕಾರ! ನೀವು ಬೆಂಗಳೂರಿಗೆ ಹೊಸಬರಾ?", "romanized": "Namaskara! Neevu Bengalurige hosabara?", "english": "Hello! Are you new to Bengaluru?" },
+        "turns": [
+          {
+            "options": [
+              {
+                "hindi": "ಹೌದು, ನಾನು ಕನ್ನಡ ಕಲಿಯುತ್ತಿದ್ದೇನೆ",
+                "romanized": "Howdu, naanu Kannada kaliyuttiddene",
+                "english": "Yes, I am learning Kannada",
+                "correct": true,
+                "replyHindi": "ಸೂಪರ್! ನಿಮ್ಮ ಕನ್ನಡ ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ!",
+                "replyRomanized": "Super! Nimma Kannada tumba chennagide!",
+                "replyEnglish": "Super! Your Kannada is very good!",
+                "newWords": [
+                  { "word": "ನಾನು", "romanized": "Naanu", "meaning": "I (Kannada)" },
+                  { "word": "ಚೆನ್ನಾಗಿದೆ", "romanized": "Chennagide", "meaning": "It is good (Kannada)" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mumbai",
+    "name": "Mumbai",
+    "state": "Maharashtra",
+    "language": "Marathi",
+    "langCode": "mr-IN",
+    "trainName": "Deccan Queen Express",
+    "stallItem": "Vada Pav",
+    "greeting": { "hindi": "नमस्कार भाऊ! गरमागरम वडापाव खाणार का?", "romanized": "Namaskar bhau! Garmagaram Vada Pav khanar ka?", "english": "Hello brother! Will you eat hot Vada Pav?" },
+    "palette": { "ground": 13485732, "stationWall": 10114635, "stationTrim": 16176554, "houseA": 16562691, "houseB": 14803425, "houseC": 12440560, "marketWall": 14772596 },
+    "landmarks": { "station": "CSMT TERMINAL", "stall": "VADA PAV STALL", "market": "COLABA MARKET", "park": "MARINE GARDEN" },
+    "npcs": [
+      {
+        "id": "mum_vadapav",
+        "name": "Ganesh Dada",
+        "description": "Energetic Mumbai Vada Pav vendor outside CSMT",
+        "location": "Vada Pav Stall",
+        "personality": "Fast, witty, welcoming",
+        "teaches": "Marathi street food & numbers",
+        "shirtColor": "#ea580c",
+        "pantsColor": "#1e293b",
+        "gender": "male",
+        "voicePitch": 0.70,
+        "hasGlasses": false,
+        "greyHair": false,
+        "position": { "x": 14.0, "y": 0.0, "z": -6.0 },
+        "rotationY": -0.6,
+        "greeting": { "hindi": "नमस्कार भाऊ! गरमागरम वडापाव खाणार का?", "romanized": "Namaskar bhau! Garmagaram Vada Pav khanar ka?", "english": "Hello brother! Will you eat hot Vada Pav?" },
+        "turns": [
+          {
+            "options": [
+              {
+                "hindi": "हो दादा, एक वडापाव द्या",
+                "romanized": "Ho dada, ek Vada Pav dya",
+                "english": "Yes brother, please give one Vada Pav",
+                "correct": true,
+                "replyHindi": "मस्त! वीस रुपये झाले.",
+                "replyRomanized": "Mast! Vees rupaye jhale.",
+                "replyEnglish": "Awesome! That is twenty rupees.",
+                "newWords": [
+                  { "word": "हो", "romanized": "Ho", "meaning": "Yes (Marathi)" },
+                  { "word": "द्या", "romanized": "Dya", "meaning": "Please give (Marathi)" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mum_market",
+        "name": "Sneha Tai",
+        "description": "Colaba Causeway boutique & spice seller",
+        "location": "Colaba Market",
+        "personality": "Smart bargainer, cheerful",
+        "teaches": "Marathi shopping & bargaining",
+        "shirtColor": "#9333ea",
+        "pantsColor": "#334155",
+        "gender": "female",
+        "voicePitch": 1.02,
+        "hasGlasses": false,
+        "greyHair": false,
+        "position": { "x": 18.0, "y": 0.0, "z": 14.0 },
+        "rotationY": -2.2,
+        "greeting": { "hindi": "या या! तुम्हाला काय हवंय?", "romanized": "Ya ya! Tumhala kay havay?", "english": "Come in! What would you like?" },
+        "turns": [
+          {
+            "options": [
+              {
+                "hindi": "याची किंमत किती आहे?",
+                "romanized": "Yachi kimmat kiti ahe?",
+                "english": "How much does this cost?",
+                "correct": true,
+                "replyHindi": "फक्त शंभर रुपये! तुमच्यासाठी नव्वद.",
+                "replyRomanized": "Fakta shambhar rupaye! Tumchyasathi navvad.",
+                "replyEnglish": "Only hundred rupees! Ninety for you.",
+                "newWords": [
+                  { "word": "किती", "romanized": "Kiti", "meaning": "How much (Marathi)" },
+                  { "word": "धन्यवाद", "romanized": "Dhanyawad", "meaning": "Thank you (Marathi)" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chennai",
+    "name": "Chennai",
+    "state": "Tamil Nadu",
+    "language": "Tamil",
+    "langCode": "ta-IN",
+    "trainName": "Coromandel Express",
+    "stallItem": "Filter Kaapi",
+    "greeting": { "hindi": "வணக்கம்! சுடச் சுட ஃபில்டர் காபி வேணுமா?", "romanized": "Vanakkam! Suda suda filter kaapi venuma?", "english": "Hello! Would you like piping hot filter coffee?" },
+    "palette": { "ground": 14864546, "stationWall": 14373432, "stationTrim": 16562691, "houseA": 16634525, "houseB": 16768186, "houseC": 12246218, "marketWall": 15900733 },
+    "landmarks": { "station": "CHENNAI CENTRAL", "stall": "FILTER KAAPI", "market": "T. NAGAR BAZAAR", "park": "MARINA PARK" },
+    "npcs": [
+      {
+        "id": "che_kaapi",
+        "name": "Murugan Anna",
+        "description": "Traditional brass-tumbler Filter Kaapi maker",
+        "location": "Filter Kaapi",
+        "personality": "Warm, polite, proud of Tamil culture",
+        "teaches": "Tamil greetings and ordering coffee",
+        "shirtColor": "#f8fafc",
+        "pantsColor": "#334155",
+        "gender": "male",
+        "voicePitch": 0.68,
+        "hasGlasses": true,
+        "greyHair": true,
+        "position": { "x": 14.0, "y": 0.0, "z": -6.0 },
+        "rotationY": -0.6,
+        "greeting": { "hindi": "வணக்கம்! சுடச் சுட ஃபில்டர் காபி வேணுமா?", "romanized": "Vanakkam! Suda suda filter kaapi venuma?", "english": "Hello! Would you like piping hot filter coffee?" },
+        "turns": [
+          {
+            "options": [
+              {
+                "hindi": "ஆமாம் அண்ணா, ஒரு காபி கொடுங்க",
+                "romanized": "Aamaam anna, oru kaapi kodunga",
+                "english": "Yes brother, please give one coffee",
+                "correct": true,
+                "replyHindi": "சூப்பர்! இருபது ரூபாய் மட்டும்.",
+                "replyRomanized": "Super! Irubadhu roobai mattum.",
+                "replyEnglish": "Super! Only twenty rupees.",
+                "newWords": [
+                  { "word": "வணக்கம்", "romanized": "Vanakkam", "meaning": "Hello (Tamil)" },
+                  { "word": "நன்றி", "romanized": "Nandri", "meaning": "Thank you (Tamil)" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "che_park",
+        "name": "Kavya",
+        "description": "Classical music student enjoying the breeze at Marina Park",
+        "location": "Marina Park",
+        "personality": "Kind, articulate",
+        "teaches": "Polite Tamil conversation",
+        "shirtColor": "#0284c7",
+        "pantsColor": "#1e293b",
+        "gender": "female",
+        "voicePitch": 1.05,
+        "hasGlasses": false,
+        "greyHair": false,
+        "position": { "x": -18.0, "y": 0.0, "z": -14.0 },
+        "rotationY": 0.8,
+        "greeting": { "hindi": "வணக்கம்! எப்படி இருக்கீங்க?", "romanized": "Vanakkam! Eppadi irukkeenga?", "english": "Hello! How are you?" },
+        "turns": [
+          {
+            "options": [
+              {
+                "hindi": "நான் நல்லா இருக்கேன், நன்றி!",
+                "romanized": "Naan nalla irukken, nandri!",
+                "english": "I am fine, thank you!",
+                "correct": true,
+                "replyHindi": "ரொம்ப சந்தோஷம்! தமிழ் நல்லா பேசுறீங்க.",
+                "replyRomanized": "Romba sandhosham! Tamil nalla pesureenga.",
+                "replyEnglish": "Very happy! You speak Tamil well.",
+                "newWords": [
+                  { "word": "நல்லா இருக்கேன்", "romanized": "Nalla irukken", "meaning": "I am fine (Tamil)" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "patna",
+    "name": "Patna",
+    "state": "Bihar",
+    "language": "Bhojpuri / Hindi",
+    "langCode": "hi-IN",
+    "trainName": "Sampoorna Kranti Express",
+    "stallItem": "Litti Chokha",
+    "greeting": { "hindi": "प्रणाम! गरम लिट्टी चोखा खइब का?", "romanized": "Pranam! Garam Litti Chokha khaib ka?", "english": "Greetings! Would you like hot Litti Chokha?" },
+    "palette": { "ground": 14075817, "stationWall": 12730636, "stationTrim": 16487228, "houseA": 16628340, "houseB": 14803425, "houseC": 16622767, "marketWall": 14635061 },
+    "landmarks": { "station": "PATNA JUNCTION", "stall": "LITTI CHOKHA", "market": "MAURYA LOK", "park": "ECO PARK" }
+  },
+  {
+    "id": "hyderabad",
+    "name": "Hyderabad",
+    "state": "Telangana",
+    "language": "Telugu",
+    "langCode": "te-IN",
+    "trainName": "Charminar Express",
+    "stallItem": "Irani Chai",
+    "greeting": { "hindi": "నమస్కారం! వేడి ఇరానీ చాయ్ తాగుతారా?", "romanized": "Namaskaram! Vedi Irani chai taagutaara?", "english": "Hello! Will you drink hot Irani chai?" },
+    "palette": { "ground": 14206888, "stationWall": 14423100, "stationTrim": 16562691, "houseA": 16634525, "houseB": 14869218, "houseC": 12377052, "marketWall": 14772596 },
+    "landmarks": { "station": "SECUNDERABAD JN", "stall": "IRANI CHAI", "market": "LAAD BAZAAR", "park": "LUMBINI PARK" }
+  },
+  {
+    "id": "visakhapatnam",
+    "name": "Visakhapatnam",
+    "state": "Andhra Pradesh",
+    "language": "Telugu",
+    "langCode": "te-IN",
+    "trainName": "Godavari Express",
+    "stallItem": "Punugulu & Chai",
+    "greeting": { "hindi": "నమస్కారం అండీ! ఎలా ఉన్నారు?", "romanized": "Namaskaram andi! Ela unnaru?", "english": "Hello sir/madam! How are you?" },
+    "palette": { "ground": 14864546, "stationWall": 12730636, "stationTrim": 16176554, "houseA": 12246218, "houseB": 16768186, "houseC": 14803425, "marketWall": 14635061 },
+    "landmarks": { "station": "VIZAG STATION", "stall": "PUNUGULU STALL", "market": "JAGADAMBA MKT", "park": "VUDA PARK" }
+  },
+  {
+    "id": "kolkata",
+    "name": "Kolkata",
+    "state": "West Bengal",
+    "language": "Bengali",
+    "langCode": "bn-IN",
+    "trainName": "Howrah Rajdhani",
+    "stallItem": "Bharer Cha",
+    "greeting": { "hindi": "নমস্কার! এক কাপ গরম চা খাবেন?", "romanized": "Nomoshkar! Ek cup gorom cha khaben?", "english": "Hello! Would you like a cup of hot tea?" },
+    "palette": { "ground": 13485732, "stationWall": 11681848, "stationTrim": 16562691, "houseA": 16768186, "houseB": 14803425, "houseC": 12440560, "marketWall": 16478597 },
+    "landmarks": { "station": "HOWRAH STATION", "stall": "BHARER CHA", "market": "NEW MARKET", "park": "MAIDAN PARK" }
+  },
+  {
+    "id": "ahmedabad",
+    "name": "Ahmedabad",
+    "state": "Gujarat",
+    "language": "Gujarati",
+    "langCode": "gu-IN",
+    "trainName": "Gujarat Mail",
+    "stallItem": "Fafda Jalebi",
+    "greeting": { "hindi": "નમસ્તે! કેમ છો, મજામાં?", "romanized": "Namaste! Kem cho, majama?", "english": "Hello! How are you, doing well?" },
+    "palette": { "ground": 14864546, "stationWall": 14373432, "stationTrim": 16487228, "houseA": 16628340, "houseB": 16702931, "houseC": 14869218, "marketWall": 15900733 },
+    "landmarks": { "station": "KALUPUR STATION", "stall": "FAFDA STALL", "market": "LAW GARDEN", "park": "KANKARIA PARK" }
+  },
+  {
+    "id": "kochi",
+    "name": "Kochi",
+    "state": "Kerala",
+    "language": "Malayalam",
+    "langCode": "ml-IN",
+    "trainName": "Kerala Express",
+    "stallItem": "Sulaimani Chai",
+    "greeting": { "hindi": "നമസ്കാരം! സുഖമാണോ?", "romanized": "Namaskaram! Sukhamano?", "english": "Hello! Are you doing well?" },
+    "palette": { "ground": 12438198, "stationWall": 10114635, "stationTrim": 16562691, "houseA": 14869218, "houseB": 9747412, "houseC": 12377052, "marketWall": 14635061 },
+    "landmarks": { "station": "ERNAKULAM JN", "stall": "CHAYA KADA", "market": "BROADWAY MKT", "park": "SUBHASH PARK" }
+  },
+  {
+    "id": "amritsar",
+    "name": "Amritsar",
+    "state": "Punjab",
+    "language": "Punjabi",
+    "langCode": "pa-IN",
+    "trainName": "Golden Temple Mail",
+    "stallItem": "Sweet Lassi",
+    "greeting": { "hindi": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਜੀ! ਕਿਵੇਂ ਹੋ?", "romanized": "Sat Sri Akal ji! Kiven ho?", "english": "Greetings! How are you?" },
+    "palette": { "ground": 14864546, "stationWall": 14423100, "stationTrim": 16562691, "houseA": 16768186, "houseB": 16628340, "houseC": 14803425, "marketWall": 15900733 },
+    "landmarks": { "station": "AMRITSAR JN", "stall": "LASSI CORNER", "market": "HALL BAZAAR", "park": "COMPANY BAGH" }
+  },
+  {
+    "id": "bhubaneswar",
+    "name": "Bhubaneswar",
+    "state": "Odisha",
+    "language": "Odia",
+    "langCode": "or-IN",
+    "trainName": "Konark Express",
+    "stallItem": "Chhena Poda",
+    "greeting": { "hindi": "ନମସ୍କାର! କେମିତି ଅଛନ୍ତି?", "romanized": "Namaskar! Kemiti achhanti?", "english": "Hello! How are you?" },
+    "palette": { "ground": 14075817, "stationWall": 12730636, "stationTrim": 16176554, "houseA": 16634525, "houseB": 14869218, "houseC": 16628340, "marketWall": 14772596 },
+    "landmarks": { "station": "BHUBANESWAR JN", "stall": "CHHENA STALL", "market": "UNIT-1 MARKET", "park": "EKAMRA KANAN" }
+  },
+  {
+    "id": "guwahati",
+    "name": "Guwahati",
+    "state": "Assam",
+    "language": "Assamese",
+    "langCode": "as-IN",
+    "trainName": "Brahmaputra Mail",
+    "stallItem": "Assam Tea",
+    "greeting": { "hindi": "নমস্কাৰ! আপুনি কেনে আছে?", "romanized": "Nomoskar! Apuni kene ase?", "english": "Hello! How are you?" },
+    "palette": { "ground": 12438198, "stationWall": 11681848, "stationTrim": 16562691, "houseA": 12377052, "houseB": 14869218, "houseC": 9747412, "marketWall": 14635061 },
+    "landmarks": { "station": "GUWAHATI JN", "stall": "ASSAM TEA STALL", "market": "FANCY BAZAAR", "park": "NEHRU PARK" }
+  },
+  {
+    "id": "lucknow",
+    "name": "Lucknow",
+    "state": "Uttar Pradesh",
+    "language": "Hindi / Awadhi",
+    "langCode": "hi-IN",
+    "trainName": "Gomti Express",
+    "stallItem": "Malai Chai",
+    "greeting": { "hindi": "आदाब! मुस्कुराइए आप लखनऊ में हैं!", "romanized": "Aadaab! Muskuraiye aap Lucknow mein hain!", "english": "Greetings! Smile, you are in Lucknow!" },
+    "palette": { "ground": 14075817, "stationWall": 12730636, "stationTrim": 16487228, "houseA": 16622767, "houseB": 16768186, "houseC": 14803425, "marketWall": 16478597 },
+    "landmarks": { "station": "CHARBAGH STN", "stall": "SHARMA CHAI", "market": "HAZRATGANJ", "park": "JANESHWAR PARK" }
+  },
+  {
+    "id": "bhopal",
+    "name": "Bhopal",
+    "state": "Madhya Pradesh",
+    "language": "Hindi",
+    "langCode": "hi-IN",
+    "trainName": "Bhopal Shatabdi",
+    "stallItem": "Poha Jalebi",
+    "greeting": { "hindi": "नमस्ते भाई! गरम पोहा जलेबी लोगे?", "romanized": "Namaste bhai! Garam Poha Jalebi loge?", "english": "Hello brother! Will you take hot Poha Jalebi?" },
+    "palette": { "ground": 13485732, "stationWall": 12730636, "stationTrim": 16562691, "houseA": 14869218, "houseB": 16628340, "houseC": 12377052, "marketWall": 15900733 },
+    "landmarks": { "station": "RANI KAMALAPATI", "stall": "POHA JALEBI", "market": "NEW MARKET", "park": "VAN VIHAR" }
+  },
+  {
+    "id": "panaji",
+    "name": "Panaji",
+    "state": "Goa",
+    "language": "Konkani",
+    "langCode": "mr-IN",
+    "trainName": "Konkan Kanya Express",
+    "stallItem": "Kokum Sharbat",
+    "greeting": { "hindi": "देव बरें करूं! कसो आसा?", "romanized": "Dev barem korum! Koso asa?", "english": "Hello! How are you?" },
+    "palette": { "ground": 14864546, "stationWall": 16562691, "stationTrim": 14373432, "houseA": 16634525, "houseB": 12246218, "houseC": 16768186, "marketWall": 14772596 },
+    "landmarks": { "station": "MADGAON STN", "stall": "KOKUM STALL", "market": "PANAJI MARKET", "park": "MIRAMAR GARDEN" }
+  },
+  {
+    "id": "gurugram",
+    "name": "Gurugram",
+    "state": "Haryana",
+    "language": "Haryanvi / Hindi",
+    "langCode": "hi-IN",
+    "trainName": "Haryana Express",
+    "stallItem": "Masala Chaas",
+    "greeting": { "hindi": "राम राम भाई! के हाल चाल हैं?", "romanized": "Ram Ram bhai! Ke haal chaal hain?", "english": "Hello brother! How are things?" },
+    "palette": { "ground": 13485732, "stationWall": 10114635, "stationTrim": 16176554, "houseA": 12440560, "houseB": 14803425, "houseC": 14869218, "marketWall": 14635061 },
+    "landmarks": { "station": "GURUGRAM STN", "stall": "CHAAS CORNER", "market": "SADAR BAZAAR", "park": "LEISURE VALLEY" }
+  },
+  {
+    "id": "shimla",
+    "name": "Shimla",
+    "state": "Himachal Pradesh",
+    "language": "Pahadi / Hindi",
+    "langCode": "hi-IN",
+    "trainName": "Kalka-Shimla Toy Train",
+    "stallItem": "Pahadi Chai",
+    "greeting": { "hindi": "नमस्ते जी! पहाड़ों में स्वागत है!", "romanized": "Namaste ji! Pahadon mein swagat hai!", "english": "Hello! Welcome to the mountains!" },
+    "palette": { "ground": 12438198, "stationWall": 11681848, "stationTrim": 16562691, "houseA": 14869218, "houseB": 12377052, "houseC": 16768186, "marketWall": 14635061 },
+    "landmarks": { "station": "SHIMLA STATION", "stall": "PAHADI CHAI", "market": "MALL ROAD", "park": "RIDGE PARK" }
+  },
+  {
+    "id": "ranchi",
+    "name": "Ranchi",
+    "state": "Jharkhand",
+    "language": "Nagpuri / Hindi",
+    "langCode": "hi-IN",
+    "trainName": "Hatia Express",
+    "stallItem": "Dhuska & Chai",
+    "greeting": { "hindi": "जोहार! रांची में रउरे के स्वागत बा!", "romanized": "Johar! Ranchi mein raure ke swagat ba!", "english": "Johar! Welcome to Ranchi!" },
+    "palette": { "ground": 12438198, "stationWall": 12730636, "stationTrim": 16487228, "houseA": 16628340, "houseB": 12377052, "houseC": 14869218, "marketWall": 15900733 },
+    "landmarks": { "station": "RANCHI STATION", "stall": "DHUSKA STALL", "market": "MAIN ROAD MKT", "park": "ROCK GARDEN" }
+  },
+  {
+    "id": "raipur",
+    "name": "Raipur",
+    "state": "Chhattisgarh",
+    "language": "Chhattisgarhi / Hindi",
+    "langCode": "hi-IN",
+    "trainName": "Chhattisgarh Express",
+    "stallItem": "Chila & Chai",
+    "greeting": { "hindi": "जय जोहार! कइसन हस संगी?", "romanized": "Jai Johar! Kaisan has sangi?", "english": "Jai Johar! How are you, friend?" },
+    "palette": { "ground": 14075817, "stationWall": 12730636, "stationTrim": 16562691, "houseA": 16628340, "houseB": 14803425, "houseC": 14869218, "marketWall": 14635061 },
+    "landmarks": { "station": "RAIPUR JUNCTION", "stall": "CHILA STALL", "market": "PANDRI MARKET", "park": "NAYA RAIPUR PARK" }
+  },
+  {
+    "id": "dehradun",
+    "name": "Dehradun",
+    "state": "Uttarakhand",
+    "language": "Garhwali / Hindi",
+    "langCode": "hi-IN",
+    "trainName": "Doon Express",
+    "stallItem": "Bun Tikki & Chai",
+    "greeting": { "hindi": "नमस्कार! देहरादून में आपका स्वागत है!", "romanized": "Namaskar! Dehradun mein aapka swagat hai!", "english": "Hello! Welcome to Dehradun!" },
+    "palette": { "ground": 12438198, "stationWall": 11681848, "stationTrim": 16176554, "houseA": 14869218, "houseB": 12377052, "houseC": 16768186, "marketWall": 14635061 },
+    "landmarks": { "station": "DEHRADUN STN", "stall": "BUN TIKKI", "market": "PALTAN BAZAAR", "park": "GANDHI PARK" }
+  },
+  {
+    "id": "gangtok",
+    "name": "Gangtok",
+    "state": "Sikkim",
+    "language": "Nepali",
+    "langCode": "ne-NP",
+    "trainName": "NJP -> Sikkim Express",
+    "stallItem": "Hot Momos",
+    "greeting": { "hindi": "नमस्ते! तातो मम खानुहुन्छ?", "romanized": "Namaste! Tato momo khanuhunchha?", "english": "Hello! Would you like hot momos?" },
+    "palette": { "ground": 12438198, "stationWall": 10114635, "stationTrim": 16562691, "houseA": 14869218, "houseB": 12246218, "houseC": 16768186, "marketWall": 14772596 },
+    "landmarks": { "station": "SILIGURI HUB", "stall": "MOMO CORNER", "market": "MG MARG", "park": "RIDGE GARDEN" }
+  },
+  {
+    "id": "shillong",
+    "name": "Shillong",
+    "state": "Meghalaya",
+    "language": "Khasi",
+    "langCode": "en-IN",
+    "trainName": "Meghalaya Express",
+    "stallItem": "Red Tea",
+    "greeting": { "hindi": "Khublei! Kumno phi long?", "romanized": "Khublei! Kumno phi long?", "english": "Hello! How are you?" },
+    "palette": { "ground": 12438198, "stationWall": 11681848, "stationTrim": 16562691, "houseA": 12377052, "houseB": 14869218, "houseC": 9747412, "marketWall": 14635061 },
+    "landmarks": { "station": "SHILLONG HUB", "stall": "RED TEA STALL", "market": "POLICE BAZAAR", "park": "WARDS LAKE" }
+  },
+  {
+    "id": "imphal",
+    "name": "Imphal",
+    "state": "Manipur",
+    "language": "Manipuri",
+    "langCode": "en-IN",
+    "trainName": "Manipur Rail Link",
+    "stallItem": "Black Rice Tea",
+    "greeting": { "hindi": "Khurumjari! Nungairibra?", "romanized": "Khurumjari! Nungairibra?", "english": "Hello! How are you?" },
+    "palette": { "ground": 12438198, "stationWall": 12730636, "stationTrim": 16562691, "houseA": 14869218, "houseB": 12377052, "houseC": 16628340, "marketWall": 14772596 },
+    "landmarks": { "station": "IMPHAL STATION", "stall": "TEA STALL", "market": "IMA KEITHEL", "park": "KANGALA PARK" }
+  },
+  {
+    "id": "aizawl",
+    "name": "Aizawl",
+    "state": "Mizoram",
+    "language": "Mizo",
+    "langCode": "en-IN",
+    "trainName": "Sairang Express",
+    "stallItem": "Mizo Tea",
+    "greeting": { "hindi": "Chibai! I dam em?", "romanized": "Chibai! I dam em?", "english": "Hello! How are you?" },
+    "palette": { "ground": 12438198, "stationWall": 10114635, "stationTrim": 16562691, "houseA": 14869218, "houseB": 12246218, "houseC": 12377052, "marketWall": 14635061 },
+    "landmarks": { "station": "SAIRANG STN", "stall": "HILL TEA STALL", "market": "BARA BAZAAR", "park": "KV PARADISE" }
+  },
+  {
+    "id": "kohima",
+    "name": "Kohima",
+    "state": "Nagaland",
+    "language": "Nagamese",
+    "langCode": "en-IN",
+    "trainName": "Nagaland Express",
+    "stallItem": "Ginger Tea",
+    "greeting": { "hindi": "Hello! Kene ase?", "romanized": "Hello! Kene ase?", "english": "Hello! How are you?" },
+    "palette": { "ground": 12438198, "stationWall": 11681848, "stationTrim": 16487228, "houseA": 12377052, "houseB": 14869218, "houseC": 16628340, "marketWall": 15900733 },
+    "landmarks": { "station": "DIMAPUR STN", "stall": "GINGER TEA", "market": "KOHIMA MARKET", "park": "HERITAGE PARK" }
+  },
+  {
+    "id": "itanagar",
+    "name": "Itanagar",
+    "state": "Arunachal Pradesh",
+    "language": "Nyishi / Hindi",
+    "langCode": "hi-IN",
+    "trainName": "Naharlagun Express",
+    "stallItem": "Butter Tea",
+    "greeting": { "hindi": "नमस्ते! गरम चाय पिएंगे?", "romanized": "Namaste! Garam chai piyenge?", "english": "Hello! Will you drink hot tea?" },
+    "palette": { "ground": 12438198, "stationWall": 12730636, "stationTrim": 16562691, "houseA": 14869218, "houseB": 9747412, "houseC": 12377052, "marketWall": 14635061 },
+    "landmarks": { "station": "NAHARLAGUN STN", "stall": "TEA CORNER", "market": "GANGA MARKET", "park": "IG PARK" }
+  },
+  {
+    "id": "agartala",
+    "name": "Agartala",
+    "state": "Tripura",
+    "language": "Bengali / Kokborok",
+    "langCode": "bn-IN",
+    "trainName": "Tripura Sundari Express",
+    "stallItem": "Tripura Tea",
+    "greeting": { "hindi": "নমস্কার! কেমন আছেন?", "romanized": "Nomoshkar! Kemon achen?", "english": "Hello! How are you?" },
+    "palette": { "ground": 13485732, "stationWall": 11681848, "stationTrim": 16562691, "houseA": 16768186, "houseB": 14869218, "houseC": 12377052, "marketWall": 14772596 },
+    "landmarks": { "station": "AGARTALA STN", "stall": "TEA STALL", "market": "BATTALA MKT", "park": "UJJAYANTA PARK" }
+  }
+]

@@ -29,6 +29,13 @@ export class AiClient {
     memory: NpcMemoryRecord;
     history: Array<{ role: "npc" | "player"; text: string }>;
     missionContext: string;
+    npcMeta?: {
+      name: string;
+      description: string;
+      personality: string;
+      city?: string;
+      language?: string;
+    };
   }): Promise<{ ok: true; data: AiChatResponse } | { ok: false; reason: string }> {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);

@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import citiesJson from "../data/cities.json";
 import npcsJson from "../data/npcs.json";
 import { AudioManager } from "../systems/AudioManager";
 import type { InputManager } from "../systems/InputManager";
@@ -40,8 +41,11 @@ export class TrainScene {
   private activeNpcId: string | null = null;
   private talkTime = 0;
   private camLookTarget = new THREE.Vector3(0, 1.35, 3.6);
+  private destinationName = "Jaipur";
 
-  constructor() {
+  constructor(cityId = "jaipur") {
+    const cityCfg = (citiesJson as Array<{ id: string; name: string }>).find((c) => c.id === cityId);
+    if (cityCfg) this.destinationName = cityCfg.name;
     this.scene.background = new THREE.Color(0x87ceeb);
     this.scene.fog = new THREE.Fog(0xe2e8f0, 28, 110);
 
@@ -101,7 +105,7 @@ export class TrainScene {
       this.fans.push(fan);
     }
 
-    const exitLabel = createNameSprite("JAIPUR DOOR [E]", "#0f766e");
+    const exitLabel = createNameSprite(`${this.destinationName.toUpperCase()} DOOR [E]`, "#0f766e");
     exitLabel.position.set(this.doorPos.x, 1.85, this.doorPos.z + 0.5);
     this.scene.add(exitLabel);
   }
@@ -309,10 +313,10 @@ export class TrainScene {
       }
     } else if (nearDoor) {
       const label = this.firstConvoDone
-        ? "Arriving in Jaipur! Step Off Train [E]"
-        : "Step Off in Jaipur [E]";
+        ? `Arriving in ${this.destinationName}! Step Off Train [E]`
+        : `Step Off in ${this.destinationName} [E]`;
       callbacks.onPrompt(label);
-      input.setTouchInteractLabel("JAIPUR", true);
+      input.setTouchInteractLabel(this.destinationName.toUpperCase(), true);
       if (input.consumeInteract() && !this.arrivingStarted) {
         this.arrivingStarted = true;
         AudioManager.stopAmbience();

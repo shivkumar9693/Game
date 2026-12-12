@@ -495,7 +495,7 @@ export function addStreetLamp3D(parent: THREE.Object3D, x: number, z: number): v
   parent.add(g);
 }
 
-export function addAutoRickshaw3D(parent: THREE.Object3D, x: number, z: number, rotY = 0): void {
+export function addAutoRickshaw3D(parent: THREE.Object3D, x: number, z: number, rotY = 0): THREE.Group {
   const g = new THREE.Group();
   g.position.set(x, 0, z);
   g.rotation.y = rotY;
@@ -511,4 +511,5 @@ export function addAutoRickshaw3D(parent: THREE.Object3D, x: number, z: number, 
   addBox3D(g, [0, 1.32, -0.1], [1.26, 0.85, 1.65], 0x1e293b);
   addBox3D(g, [0, 1.18, 0.72], [1.05, 0.50, 0.06], 0x93c5fd, false);
   parent.add(g);
+  return g;
 }

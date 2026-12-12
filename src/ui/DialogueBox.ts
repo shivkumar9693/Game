@@ -17,6 +17,11 @@ export interface NpcProfile {
   shirtColor: string;
   gender?: "male" | "female";
   voicePitch?: number;
+  langCode?: string;
+  city?: string;
+  language?: string;
+  greeting?: { hindi: string; romanized: string; english: string };
+  turns?: ScriptedTurn[];
 }
 
 interface ScriptedOption {
@@ -49,6 +54,7 @@ export class DialogueBox {
   private turnIdx = 0;
   private history: Array<{ role: "npc" | "player"; text: string }> = [];
   private currentHindi = "";
+  private currentRomanized = "";
   private showRoman = true;
   private onCloseCallback?: (completedMission: boolean) => void;
   private onProgressCallback?: (toastMsg: string) => void;
@@ -66,7 +72,7 @@ export class DialogueBox {
     this.showRoman = SaveManager.load().settings.romanizationDefault;
     this.onCloseCallback = onClose;
 
-    const scripted = (phrasesData as Record<string, ScriptedNpcData>)[npc.id];
+    const scripted = this.getScriptedData(npc);
     const mem = NpcMemory.get(npc.id);
     const greet = scripted?.greeting ?? {
       hindi: "नमस्ते! आप कैसे हैं?",
@@ -75,15 +81,25 @@ export class DialogueBox {
     };
 
     const greetingPrefix =
-      mem.timesMet > 0 ? `अरे, आप फिर आ गए! (${greet.hindi})` : greet.hindi;
+      mem.timesMet > 0 ? `${greet.hindi}` : greet.hindi;
 
     this.currentHindi = greetingPrefix;
+    this.currentRomanized = greet.romanized;
     this.history.push({ role: "npc", text: greetingPrefix });
     this.render(greetingPrefix, greet.romanized, greet.english, "", true, []);
     SpeechManager.speakHindi(greetingPrefix, {
       gender: npc.gender,
       pitch: npc.voicePitch,
+      lang: npc.langCode,
+      romanized: greet.romanized,
     });
+  }
+
+  private getScriptedData(npc: NpcProfile): ScriptedNpcData | undefined {
+    if (npc.greeting && npc.turns && npc.turns.length > 0) {
+      return { greeting: npc.greeting, turns: npc.turns };
+    }
+    return (phrasesData as Record<string, ScriptedNpcData>)[npc.id];
   }
 
   private render(
@@ -163,6 +179,8 @@ export class DialogueBox {
       SpeechManager.speakHindi(this.currentHindi, {
         gender: this.npc?.gender,
         pitch: this.npc?.voicePitch,
+        lang: this.npc?.langCode,
+        romanized: this.currentRomanized,
       });
 
     const muteBtn = document.createElement("button");
@@ -235,7 +253,7 @@ export class DialogueBox {
     card.appendChild(bubble);
 
     // Hint Row
-    const scripted = (phrasesData as Record<string, ScriptedNpcData>)[npc.id];
+    const scripted = this.getScriptedData(npc);
     const turn = scripted?.turns[Math.min(this.turnIdx, (scripted?.turns.length ?? 1) - 1)];
 
     const hintRow = document.createElement("div");
@@ -373,6 +391,7 @@ export class DialogueBox {
     const rRom = opt.replyRomanized ?? "Bahut badhiya!";
     const rEn = opt.replyEnglish ?? "Very good!";
     this.currentHindi = rHi;
+    this.currentRomanized = rRom;
     this.history.push({ role: "npc", text: rHi });
 
     const words = opt.newWords ?? [];
@@ -403,6 +422,8 @@ export class DialogueBox {
     SpeechManager.speakHindi(rHi, {
       gender: this.npc.gender,
       pitch: this.npc.voicePitch,
+      lang: this.npc.langCode,
+      romanized: rRom,
     });
   }
 
@@ -422,10 +443,17 @@ export class DialogueBox {
       memory: mem,
       history: this.history,
       missionContext: missionCtx,
+      npcMeta: {
+        name: this.npc.name,
+        description: this.npc.description,
+        personality: this.npc.personality,
+        city: this.npc.city,
+        language: this.npc.language,
+      },
     });
 
     if (!res.ok) {
-      const scripted = (phrasesData as Record<string, ScriptedNpcData>)[this.npc.id];
+      const scripted = this.getScriptedData(this.npc);
       const turn = scripted?.turns[Math.min(this.turnIdx, (scripted?.turns.length ?? 1) - 1)];
       const opt = turn?.options.find((o) => o.correct);
       if (opt) {
@@ -445,6 +473,7 @@ export class DialogueBox {
 
     const d = res.data;
     this.currentHindi = d.npcReply;
+    this.currentRomanized = d.romanized;
     this.history.push({ role: "npc", text: d.npcReply });
 
     MissionManager.addVocabWords(d.newWords);
@@ -474,6 +503,8 @@ export class DialogueBox {
     SpeechManager.speakHindi(d.npcReply, {
       gender: this.npc.gender,
       pitch: this.npc.voicePitch,
+      lang: this.npc.langCode,
+      romanized: d.romanized,
     });
   }
 

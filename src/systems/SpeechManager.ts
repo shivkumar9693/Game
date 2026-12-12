@@ -14,6 +14,8 @@ type SpeechRecognitionCtor = new () => {
 export interface SpeakOptions {
   gender?: "male" | "female";
   pitch?: number;
+  lang?: string;
+  romanized?: string;
 }
 
 const MALE_VOICE_HINTS = [
@@ -46,36 +48,46 @@ export class SpeechManager {
   private static recognition: InstanceType<SpeechRecognitionCtor> | null = null;
   private static speakingUntilMs = 0;
 
-  private static pickHindiVoice(gender: "male" | "female"): {
+  private static pickVoiceForLang(
+    langCode: string,
+    gender: "male" | "female"
+  ): {
     voice: SpeechSynthesisVoice | undefined;
     matchedGender: boolean;
+    hasNativeLang: boolean;
   } {
     const voices = window.speechSynthesis.getVoices();
-    const hiVoices = voices.filter((v) => v.lang.toLowerCase().startsWith("hi"));
-    if (hiVoices.length === 0) {
-      return { voice: undefined, matchedGender: false };
+    const prefix = langCode.slice(0, 2).toLowerCase();
+    const nativeVoices = voices.filter((v) => v.lang.toLowerCase().startsWith(prefix));
+    const hasNativeLang = nativeVoices.length > 0;
+    const pool = hasNativeLang
+      ? nativeVoices
+      : voices.filter((v) => v.lang.toLowerCase() === "en-in" || v.lang.toLowerCase().startsWith("hi"));
+
+    if (pool.length === 0) {
+      return { voice: undefined, matchedGender: false, hasNativeLang };
     }
 
     const hints = gender === "male" ? MALE_VOICE_HINTS : FEMALE_VOICE_HINTS;
     const oppositeHints = gender === "male" ? FEMALE_VOICE_HINTS : MALE_VOICE_HINTS;
 
-    const exact = hiVoices.find((v) => {
+    const exact = pool.find((v) => {
       const n = `${v.name} ${v.voiceURI}`.toLowerCase();
       return hints.some((h) => n.includes(h));
     });
     if (exact) {
-      return { voice: exact, matchedGender: true };
+      return { voice: exact, matchedGender: true, hasNativeLang };
     }
 
-    const nonOpposite = hiVoices.find((v) => {
+    const nonOpposite = pool.find((v) => {
       const n = `${v.name} ${v.voiceURI}`.toLowerCase();
       return !oppositeHints.some((h) => n.includes(h));
     });
-    if (nonOpposite && hiVoices.length > 1) {
-      return { voice: nonOpposite, matchedGender: true };
+    if (nonOpposite && pool.length > 1) {
+      return { voice: nonOpposite, matchedGender: true, hasNativeLang };
     }
 
-    return { voice: hiVoices[0], matchedGender: false };
+    return { voice: pool[0], matchedGender: false, hasNativeLang };
   }
 
   public static isSpeaking(): boolean {
@@ -102,12 +114,16 @@ export class SpeechManager {
     if (!settings.speechEnabled || !("speechSynthesis" in window)) return;
     try {
       window.speechSynthesis.cancel();
-      const utt = new SpeechSynthesisUtterance(clean);
-      utt.lang = "hi-IN";
-      utt.rate = settings.difficulty === "beginner" ? 0.88 : 0.98;
-
+      const targetLang = opts?.lang ?? "hi-IN";
       const gender = opts?.gender ?? "female";
-      const { voice, matchedGender } = this.pickHindiVoice(gender);
+      const { voice, matchedGender, hasNativeLang } = this.pickVoiceForLang(targetLang, gender);
+
+      // If browser has no native regional voice (e.g. kn-IN/ta-IN/te-IN on desktop),
+      // speak the Romanized pronunciation with an Indian voice so words are pronounced accurately!
+      const textToSpeak = !hasNativeLang && opts?.romanized?.trim() ? opts.romanized.trim() : clean;
+      const utt = new SpeechSynthesisUtterance(textToSpeak);
+      utt.lang = hasNativeLang ? targetLang : voice?.lang ?? "en-IN";
+      utt.rate = settings.difficulty === "beginner" ? 0.88 : 0.98;
       if (voice) utt.voice = voice;
 
       if (gender === "male") {
